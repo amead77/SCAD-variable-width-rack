@@ -4,6 +4,8 @@
 version = "v0.1-2026/06/12r00";
 */
 
+function _cfg(v, d) = is_undef(v) ? d : v;
+
 
 /*
 // Use rail_1u_holes_segment() instead.
@@ -19,12 +21,12 @@ version = "v0.1-2026/06/12r00";
 module post(
     slide_side = 0,
     doublewide = 0,
-    post_width = 15.875,
-    u_height = 44.5,
-    post_slide_width = 2.8,
-    post_slide_cutout = 3.6,
-    hole_offset_z = 12.7,
-    hole_spacing = 15.875
+    post_width = _cfg(cfg_post_width, 15.875),
+    u_height = _cfg(cfg_u_height, 44.5),
+    post_slide_width = _cfg(cfg_post_slide_width, 3.5),
+    post_slide_cutout = _cfg(cfg_post_slide_cutout, 4.0),
+    hole_offset_z = _cfg(cfg_hole_offset_z, 12.7),
+    hole_spacing = _cfg(cfg_hole_spacing, 15.875)
 ) {
     union() {
         cube([post_width, post_width, u_height]);
@@ -104,11 +106,11 @@ module post(
 // Internal helper — generates the slide rail geometry that attaches to a post side.
 // Not called directly; used by post_slider_left() and post_slider_right().
 module post_slides(
-    post_slide_width = 2.8,
+    post_slide_width = 3.5,
     post_width = 15.875,
     u_height = 44.5,
     hole_offset_z = 12.7,
-    post_slide_cutout = 3.6,
+    post_slide_cutout = 4.0,
     hole_spacing = 15.875
 ) {
     difference() {
@@ -130,8 +132,8 @@ module post_slides(
 // Internal helper — attaches a slide rail to the left side of a post.
 module post_slider_left(
     post_width = 15.875,
-    post_slide_width = 2.8,
-    post_slide_cutout = 3.6,
+    post_slide_width = 3.5,
+    post_slide_cutout = 4.0,
     u_height = 44.5,
     hole_offset_z = 12.7,
     hole_spacing = 15.875
@@ -152,9 +154,9 @@ module post_slider_left(
 // post_slider_right()
 // Internal helper — attaches a slide rail to the right side of a post.
 module post_slider_right(
-    post_slide_width = 2.8,
+    post_slide_width = 3.5,
     post_width = 15.875,
-    post_slide_cutout = 3.6,
+    post_slide_cutout = 4.0,
     u_height = 44.5,
     hole_offset_z = 12.7,
     hole_spacing = 15.875
@@ -180,8 +182,8 @@ module rail_1u_holes_segment(
     doublewide = 0,
     post_width = 15.875,
     u_height = 44.5,
-    post_slide_width = 2.8,
-    post_slide_cutout = 3.6,
+    post_slide_width = 3.5,
+    post_slide_cutout = 4.0,
     hole_offset_z = 12.7,
     hole_spacing = 15.875,
     hole_d = 6.3,
@@ -375,19 +377,19 @@ module base_joiner_core(
     doublewide = 0,
     bottom = 1,
     supports = 2,
-    beam_thickness = 5.0,
-    post_width = 15.875,
-    rack_width = 330,
-    rack_depth = 330,
-    footer_height = 12.7,
-    hole_offset_z = 12.7,
-    hole_d = 6.3,
-    nut_thickness = 6.3,
-    nut_diameter_across_flats = 10.3,
-    post_cone_base_diameter = 10.0,
-    post_cone_top_diameter = 4.0,
-    post_cone_height = 2.0,
-    post_top_cone_clearance = 0.1
+    beam_thickness = _cfg(cfg_footer_base_beam_thickness, 5.0),
+    post_width = _cfg(cfg_post_width, 15.875),
+    rack_width = _cfg(cfg_rack_width, 350),
+    rack_depth = _cfg(cfg_rack_depth, 330),
+    footer_height = _cfg(cfg_footer_height, 12.7),
+    hole_offset_z = _cfg(cfg_hole_offset_z, 12.7),
+    hole_d = _cfg(cfg_hole_d, 6.3),
+    nut_thickness = _cfg(cfg_nut_thickness, 6.3),
+    nut_diameter_across_flats = _cfg(cfg_nut_diameter_across_flats, 10.3),
+    post_cone_base_diameter = _cfg(cfg_post_cone_base_diameter, 10.0),
+    post_cone_top_diameter = _cfg(cfg_post_cone_top_diameter, 4.0),
+    post_cone_height = _cfg(cfg_post_cone_height, 2.0),
+    post_top_cone_clearance = _cfg(cfg_post_top_cone_clearance, 0.1)
 ) {
     _beam_thickness = beam_thickness;
     union() {
@@ -548,21 +550,21 @@ module base_joiner(
 module base_joiner(
     doublewide = 0,                         // 0 = single-width post mount, 1 = double-width post mount.
     bottom = 1,                             // 1 = bottom/base joiner, 0 = top/header joiner.
-    supports = 2,                           // Number of support positions along the joiner, minimum 2.
-    beam_thickness = 5.0,                   // Thickness of the long beam that ties the support blocks together.
-    post_width = 15.875,                    // Width of one post footprint.
-    rack_width = 350,                       // Front-to-rear span used for the main joiner body layout.
-    rack_depth = 330,                       // Front-to-rear span used by the mirrored top joiner cone cut positions.
-    footer_height = 12.7,                   // Height of the footer-side mounting blocks.
-    header_height = 12.7,                   // Height of the header-side mounting blocks or cone sockets.
-    hole_offset_z = 12.7,                   // Vertical position of the joiner mounting hole centre.
-    hole_d = 6.3,                           // Diameter of the joiner mounting screw holes.
-    nut_thickness = 6.3,                    // Depth of the nut traps for the mounting fasteners.
-    nut_diameter_across_flats = 10.3,       // Across-flats size of the hex nut trap.
-    post_cone_base_diameter = 10.0,         // Diameter at the base of the alignment cone/socket.
-    post_cone_top_diameter = 4.0,           // Diameter at the tip of the alignment cone/socket.
-    post_cone_height = 2.0,                 // Height/depth of the alignment cone/socket.
-    post_top_cone_clearance = 0.1           // Clearance applied so cones fit into sockets.
+    supports = _cfg(cfg_base_support_count, 3), // Number of support positions along the joiner, minimum 2.
+    beam_thickness = _cfg(cfg_footer_base_beam_thickness, 5.0), // Thickness of the long beam that ties the support blocks together.
+    post_width = _cfg(cfg_post_width, 15.875), // Width of one post footprint.
+    rack_width = _cfg(cfg_rack_width, 350), // Front-to-rear span used for the main joiner body layout.
+    rack_depth = _cfg(cfg_rack_depth, 330), // Front-to-rear span used by the mirrored top joiner cone cut positions.
+    footer_height = _cfg(cfg_footer_height, 12.7), // Height of the footer-side mounting blocks.
+    header_height = _cfg(cfg_header_height, 12.7), // Height of the header-side mounting blocks or cone sockets.
+    hole_offset_z = _cfg(cfg_hole_offset_z, 12.7), // Vertical position of the joiner mounting hole centre.
+    hole_d = _cfg(cfg_hole_d, 6.3),         // Diameter of the joiner mounting screw holes.
+    nut_thickness = _cfg(cfg_nut_thickness, 6.3), // Depth of the nut traps for the mounting fasteners.
+    nut_diameter_across_flats = _cfg(cfg_nut_diameter_across_flats, 10.3), // Across-flats size of the hex nut trap.
+    post_cone_base_diameter = _cfg(cfg_post_cone_base_diameter, 10.0), // Diameter at the base of the alignment cone/socket.
+    post_cone_top_diameter = _cfg(cfg_post_cone_top_diameter, 4.0), // Diameter at the tip of the alignment cone/socket.
+    post_cone_height = _cfg(cfg_post_cone_height, 2.0), // Height/depth of the alignment cone/socket.
+    post_top_cone_clearance = _cfg(cfg_post_top_cone_clearance, 0.1) // Clearance applied so cones fit into sockets.
 ) {
     if (bottom == 1) {
         base_joiner_core(
@@ -676,25 +678,26 @@ module rail_1u_holes(
 module rail_1u_holes(
     slide_side,                             // 0 = none, 1 = left, 2 = right, 3 = both side rails.
     doublewide = 0,                         // 0 = single-width post, 1 = double-width post.
-    post_height = 3,                        // Post height in U units.
-    v_post_cones = 1,                       // 1 = add top cones and bottom sockets, 0 = no cones.
-    include_footer = 1,                     // 1 = include the lower footer block.
-    include_header = 1,                     // 1 = include the upper header block.
-    post_width = 15.875,                    // Width/depth of one post section.
-    u_height = 44.5,                        // Height of one U section in mm.
-    hole_d = 6.3,                           // Diameter of the post mounting holes.
-    hole_offset_z = 12.7,                   // Height from the bottom of a 1U segment to the first hole centre.
-    hole_spacing = 15.875,                  // Vertical spacing between hole centres within a 1U segment.
-    nut_thickness = 6.3,                    // Depth of the rear nut traps.
-    nut_diameter_across_flats = 10.3,       // Across-flats size of the hex nut trap.
-    post_slide_width = 2.8,                 // Width of the side slide rail.
-    post_slide_cutout = 4.6,                // Size of the slide cutouts in each 1U section.
-    footer_height = 12.7,                   // Height of the optional footer block.
-    header_height = 12.7,                   // Height of the optional header block.
-    post_cone_base_diameter = 10.0,         // Diameter at the base of the alignment cone/socket.
-    post_cone_top_diameter = 4.0,           // Diameter at the tip of the alignment cone/socket.
-    post_cone_height = 2.0,                 // Height/depth of the alignment cone/socket.
-    post_top_cone_clearance = 0.1           // Clearance applied so cones fit into sockets.
+    post_height = _cfg(cfg_post_u_height, 6), // Post height in U units.
+    v_post_cones = _cfg(cfg_cones, 1),      // 1 = add top cones and bottom sockets, 0 = no cones.
+    include_footer = _cfg(cfg_footer_include, 1), // 1 = include the lower footer block.
+    include_header = _cfg(cfg_header_include, 1), // 1 = include the upper header block.
+    post_width = _cfg(cfg_post_width, 15.875), // Width/depth of one post section.
+    u_height = _cfg(cfg_u_height, 44.5),    // Height of one U section in mm.
+    hole_d = _cfg(cfg_hole_d, 6.3),         // Diameter of the post mounting holes.
+    hole_offset_z = _cfg(cfg_hole_offset_z, 12.7), // Height from the bottom of a 1U segment to the first hole centre.
+    hole_spacing = _cfg(cfg_hole_spacing, 15.875), // Vertical spacing between hole centres within a 1U segment.
+    nut_thickness = _cfg(cfg_nut_thickness, 6.3), // Depth of the rear nut traps.
+    nut_diameter_across_flats = _cfg(cfg_nut_diameter_across_flats, 10.3), // Across-flats size of the hex nut trap.
+    post_slide_width = _cfg(cfg_post_slide_width, 3.5), // Width of the side slide rail.
+    post_slide_cutout = _cfg(cfg_post_slide_cutout, 4.0), // Size of the slide cutouts in each 1U section.
+    post_slide_cutout_clearance = _cfg(cfg_post_slide_cutout_clearance, 1.5), // Clearance applied to the slide cutouts.
+    footer_height = _cfg(cfg_footer_height, 12.7), // Height of the optional footer block.
+    header_height = _cfg(cfg_header_height, 12.7), // Height of the optional header block.
+    post_cone_base_diameter = _cfg(cfg_post_cone_base_diameter, 10.0), // Diameter at the base of the alignment cone/socket.
+    post_cone_top_diameter = _cfg(cfg_post_cone_top_diameter, 4.0), // Diameter at the tip of the alignment cone/socket.
+    post_cone_height = _cfg(cfg_post_cone_height, 2.0), // Height/depth of the alignment cone/socket.
+    post_top_cone_clearance = _cfg(cfg_post_top_cone_clearance, 0.1) // Clearance applied so cones fit into sockets.
 ) {
     difference() {
         union() {
@@ -706,7 +709,7 @@ module rail_1u_holes(
                         post_width = post_width,
                         u_height = u_height,
                         post_slide_width = post_slide_width,
-                        post_slide_cutout = post_slide_cutout,
+                        post_slide_cutout = post_slide_cutout + post_slide_cutout_clearance,
                         hole_offset_z = hole_offset_z,
                         hole_spacing = hole_spacing,
                         hole_d = hole_d,

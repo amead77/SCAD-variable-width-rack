@@ -15,7 +15,7 @@ module rpi5_io_cutout_left(
     cutout_w = 56,
     cutout_h = 18,
     clearance = 0.6,
-    front_panel_thickness = 3.0
+    front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0)
 ) {
     translate([cutout_x - clearance, -0.5, cutout_z - clearance]) {
         cube([cutout_w + (clearance * 2), front_panel_thickness + 1.0, cutout_h + (clearance * 2)]);
@@ -56,8 +56,8 @@ module rpi5_standoffs_left(
     standoff_d = 7.0,
     insert_d = 3.8,
     insert_depth = 4.5,
-    front_panel_undersizing = 0.1,
-    tray_thickness = 5.0
+    front_panel_undersizing = _cfg(cfg_front_panel_undersizing, 0.1),
+    tray_thickness = _cfg(cfg_tray_thickness, 5.0)
 ) {
     standoff_z = front_panel_undersizing + tray_thickness;
 

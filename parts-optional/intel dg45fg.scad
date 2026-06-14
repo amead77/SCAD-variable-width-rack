@@ -27,8 +27,8 @@ itx_holes = [
     [157.48, 132.08]
 ];
 
-front_panel_thickness = 3.0; //0.1
-tray_thickness = 4.0; //0.1
+front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0); //0.1
+tray_thickness = _cfg(cfg_tray_thickness, 4.0); //0.1
 //this is the diameter for the heat insert, not the screw itself.
 itx_heat_insert_diameter = 4.7; //6-32 UNC screw normally. But using metric here. M3.5x0.6 is equiv, but i have M3
 itx_heat_insert_outer_diameter = itx_heat_insert_diameter + 4.0;
@@ -219,16 +219,16 @@ render() {
                 back_panel_chamfer      = itx_back_panel_chamfer, //mm front edge chamfer on the rear wall. primary purpose is for printing overhang angle reduction.
                 back_panel_chamfer_ang  = itx_back_panel_chamfer_ang, //degrees for the rear wall chamfer angle. 45 degrees is a good starting point, but you can adjust as needed. this is only used if back_panel_chamfer > 0.
                 tray_thickness          = tray_thickness, //thickness of the tray base in mm.
-                rack_width              = 350, //this is the external width of the rack, if single-width, using this and post_width is what determines the panel and tray widths and depths.
-                rack_depth              = 330, //this can be different than the width
-                post_width              = 15.875, //a normal single-width rack. If using double-width and/or sliders, this will be wider, but calculated automatically based on this.
+                rack_width              = _cfg(cfg_rack_width, 350), //this is the external width of the rack, if single-width, using this and post_width is what determines the panel and tray widths and depths.
+                rack_depth              = _cfg(cfg_rack_depth, 330), //this can be different than the width
+                post_width              = _cfg(cfg_post_width, 15.875), //a normal single-width rack. If using double-width and/or sliders, this will be wider, but calculated automatically based on this.
                 hole_d                  = 6.4, //holes sized for m6 screws, but slightly oversized for clearance.
-                u_height                = 44.5, //standard U height in mm.
-                hole_offset_z           = 12.7, //initial hole offset from the bottom panel/rack post in mm.
-                hole_spacing            = 15.875, //spacing between holes in mm, standard U spacing.
-                front_panel_undersizing = 0.1, //mm the front panel is undersized by on each edge to ensure it doesn't interfere with other panels
-                front_panel_edge_radius = 2.0, //mm radius for front panel edges. set to 0 for sharp edges.
-                tray_post_clearance     = 0.5, //0.5mm clearance, this makes 1mm total tray clearance. adjust as needed. modifying this might require tweaking the post_slide_cutout and hole_clearance to ensure the holes still clear properly.
+                u_height                = _cfg(cfg_u_height, 44.5), //standard U height in mm.
+                hole_offset_z           = _cfg(cfg_hole_offset_z, 12.7), //initial hole offset from the bottom panel/rack post in mm.
+                hole_spacing            = _cfg(cfg_hole_spacing, 15.875), //spacing between holes in mm, standard U spacing.
+                front_panel_undersizing = _cfg(cfg_front_panel_undersizing, 0.1), //mm the front panel is undersized by on each edge to ensure it doesn't interfere with other panels
+                front_panel_edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0), //mm radius for front panel edges. set to 0 for sharp edges.
+                tray_post_clearance     = _cfg(cfg_tray_post_clearance, 0.5), //0.5mm clearance, this makes 1mm total tray clearance. adjust as needed. modifying this might require tweaking the post_slide_cutout and hole_clearance to ensure the holes still clear properly.
                 tray_side_slides        = 1,   //0 or 1 to add side slides that go into the posts. these are designed to fit into the post 
                                                 //cutouts defined by post_slide_cutout/width, so adjust those dimensions if you change the slide design.
 

@@ -1,70 +1,81 @@
 /*
+Optional master defaults for rack modules and top-level assemblies.
 
-DEPRECIATED.
-
-use for reference. The default values in the functions are now set to these, and can be overridden when calling the functions.
-
+Usage:
+- Include this file from entry files (for example rack parts.scad).
+- Module/function parameters still override these values when passed explicitly.
+- If this file is not included, modules use their own built-in defaults.
 */
-
-
-//some of these are overrode by calling the functions with different parameters, these are defaults if not specified.
-//in the main assembly/"rack parts" files, some of these get overridden by assignments there. this is deliberate as below is defaults if that other file isn't found.
-
-hole_clearance = 0.3; //mm clearance around the 'oles
-rack_width = 330;//330; //maybe leave this alone
-
-post_width = 15.875; // standard post width for rack.
-u_height = 44.5; // 1U in mm for post
-v_post_height = 3; //this is in standard 1U units, not mm.
-post_height = u_height * v_post_height; // total height of posts, in mm.
-hole_d = 6.0 + hole_clearance; //screw holes dia
-hole_offset_x = post_width/2 + hole_d/2; //should be central
-hole_offset_z = 12.7; // standard spacing. half this for between 1U sections.
-hole_spacing = 15.875; //rail hole spacing
-
-nut_diameter = 10.0 + hole_clearance; //10mm for m6 THIS IS ACROSS THE FLATS, not point to point.
-nut_diameter_point = nut_diameter / cos(30); // diameter of the hexagon nut point to point
-nut_thickness = 6.0 + hole_clearance; //5mm for m6 - CONSIDER YOUR SCREW DEPTH AND PANEL THICKNESS HERE (my screws didn't reach far enough, so increased depth to counter)
-
-post_slide_width = 3.0; //this is the width of the cutout for the trays to slide into.
-post_slide_cutout = 3.2; //this is the height of the cutout for the trays to slide into
-
-
-post_cone_base_diameter = 10.0; // base diameter of the alignment cone on top of posts
-post_cone_top_diameter = 4.0; // tip diameter of the alignment cone
-post_cone_height = 2.0; // height of the alignment cone
-post_top_cone_clearance = 0.1; // this is how much smaller the top cone is than the bottom cone, for clearance when joining.
-post_cones = 1; //1 = add cones to top and difference from the bottom of the post. This is for joining.
-
-front_panel_thickness = 3.0; // how thick the front panel is, go too thick and your screws might not reach.
-front_panel_undersizing = 0.1; // this is how many mm to undersize the front panel, for better fitting. it affects x and z and is applied to both edges, not just one
-front_panel_edge_radius = 2.0; // this is the radius of the rounded edges on the front panel. Set to 0 for square edges.
-front_panel_hole_count = 2; //this is per side. 2 or 3 or 4 or 6. for certain panels and hole spacing just play with this.
-tray_thickness = 5.0; // this is not affected by post_slide_cutout, as it sits inside
-tray_post_clearance = 0.5; //clearance between trays and posts. added to BOTH sides.
-tray_side_thickness = 2.0; // thickness of the side wall of the tray.
-tray_slide_thickness = post_slide_cutout - hole_clearance; // thickness of the tray slide tab that fits into the post slot.
-tray_to_panel_support_distance = 30.0; //this is the distance the front panel support reaches back to the side slides.
-
-footer_height = 12.7; //this and the header height are the same, the distance is so a 0.5U panel joins them
-footer_width = 1; //this is in POST WIDTHS, not mm.
-footer_include = 1; // set to 0 to not include the footer, 1 to include it. The footer is a small piece at the bottom of the rack
-header_height = 12.7; // same as footer_height, distance is so a 0.5U panel joins them.
-header_width = 1; //this is in POST WIDTHS, not mm.
-header_include = 1; // set to 0 to not include the header, 1 to include it. The header is a small piece at the top of the rack
-
-// the next 2 lines are used for creating joining beams for the front and rear of the rack, connecting the posts.
-// they are the same connector apart as the footer/header.
-// deprecated. These are now specified when calling the function.
-header_top_beam_thickness = 10.0; // the top beam for connecting 2 posts/rails together, front to rear.
-footer_base_beam_thickness = 5.0; // the base beam for connecting 2 posts/rails together, front to rear.
-beam_thickness = 4; //this is used internally, do not adjust.
 
 /*
 // next 2 lines used only by my 'on save' script. can be ignored otherwise.
 // AUTO-V
-version = "v0.1-2026/05/15r07";
+version = "v0.1-2026/06/14r00";
 */
 
+/* [Posts and common spacing] */
+cfg_post_u_height = 6; // how many U high
+cfg_post_doublewide = 1; // 1 = double wide, 0 = single
+cfg_slide_side = 0; // 0=none, 1=left, 2=right, 3=both
+cfg_cones = 1; // add post/joiner alignment cones
+cfg_footer_include = 1; // include footer on posts
+cfg_header_include = 1; // include header on posts
 
+cfg_post_width = 15.875;
+cfg_u_height = 44.5;
+cfg_hole_offset_z = 12.7;
+cfg_hole_spacing = 15.875;
 
+cfg_post_slide_width = 3.5;
+// this is the height of the side slides, figure is based on the side slides cutout
+cfg_post_slide_cutout = 4.0;
+// this is how much larger the cutout on the post is compared the the tray slides
+cfg_post_slide_cutout_clearance = 1.5;
+cfg_footer_height = 12.7;
+cfg_header_height = 12.7;
+cfg_post_cone_base_diameter = 10.0;
+cfg_post_cone_top_diameter = 4.0;
+cfg_post_cone_height = 2.0;
+cfg_post_top_cone_clearance = 0.1;
+
+cfg_hole_clearance = 0.3; // mm clearance around holes
+cfg_hole_d = 6.0 + cfg_hole_clearance;
+cfg_nut_thickness = 6.0 + cfg_hole_clearance;
+cfg_nut_diameter_across_flats = 10.3; // + cfg_hole_clearance;
+
+cfg_rack_depth = 330.0;
+cfg_rack_width = 350;
+
+/* [Bases, tops, headers, footers] */
+cfg_base_support_count = 3;
+cfg_header_top_beam_thickness = 10.0;
+cfg_footer_base_beam_thickness = 5.0;
+cfg_base_join = 1;
+cfg_top_join = 1;
+
+/* [Front panel] */
+cfg_front_panel_edge_radius = 2.0;
+//also used by the side panel
+cfg_front_panel_thickness = 3.0;
+cfg_front_panel_undersizing = 0.1;
+cfg_front_panel_hole_count = 2;
+cfg_front_panel_height = 1.5;
+cfg_front_panel_top_reinforce_mm = 5;
+cfg_front_panel_bottom_reinforce_mm = 1;
+cfg_base_panel = 1;
+cfg_top_panel = 1;
+
+/* [Trays] */
+cfg_tray_thickness = 5.0;
+cfg_tray_post_clearance = 2.0;
+cfg_tray_side_thickness = 2.5;
+cfg_tray_side_height = 1.25;
+cfg_tray_back_panel = 0;
+// adjust the extra length if you increase the post clearance
+cfg_tray_slide_extra_length = 0.6;
+cfg_tray_y = 0.99;
+cfg_tray_slide_out = 150;
+cfg_hole_clearance_tray = 0.0;
+
+/* [Side panel] */
+cfg_add_side_panel = 1;

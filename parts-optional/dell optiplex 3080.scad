@@ -91,10 +91,10 @@ module blank_variable_tray(
 module dell_tray(
     show_dell = false,
     tray_side_slides = 1,
-    rack_width  = 350,
-    rack_depth  = 330,
+        rack_width  = _cfg(cfg_rack_width, 350),
+        rack_depth  = _cfg(cfg_rack_depth, 330),
     panel_u_size = 3,
-    front_panel_top_reinforce_mm     = 10,
+        front_panel_top_reinforce_mm     = _cfg(cfg_front_panel_top_reinforce_mm, 10),
     front_panel_bottom_reinforce_mm  = 0,
     tray_u_size = 1, 
     tray_depth_scale = 1.0,
