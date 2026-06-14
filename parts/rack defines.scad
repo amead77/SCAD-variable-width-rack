@@ -10,7 +10,7 @@ Usage:
 /*
 // next 2 lines used only by my 'on save' script. can be ignored otherwise.
 // AUTO-V
-version = "v0.1-2026/06/14r00";
+version = "v0.1-2026/06/14r02";
 */
 
 /* [Posts and common spacing] */

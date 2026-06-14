@@ -25,7 +25,7 @@
 /*
 // next 2 lines used only by my 'on save' script. can be ignored otherwise.
 // AUTO-V
-version = "v0.2-2026/06/12r03";
+version = "v0.2-2026/06/14r00";
 */
 
 function _cfg(v, d) = is_undef(v) ? d : v;

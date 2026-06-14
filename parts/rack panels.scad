@@ -17,7 +17,7 @@ front panel and can be used with or without the tray body. It is far more custom
 /*
 // next 2 lines used only by my 'on save' script. can be ignored otherwise.
 // AUTO-V
-version = "v0.1-2026/06/01r03";
+version = "v0.1-2026/06/14r00";
 */
 
 function _cfg(v, d) = is_undef(v) ? d : v;
