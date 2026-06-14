@@ -25,7 +25,7 @@
 /*
 // next 2 lines used only by my 'on save' script. can be ignored otherwise.
 // AUTO-V
-version = "v0.2-2026/06/14r00";
+version = "v0.2-2026/06/14r08";
 */
 
 function _cfg(v, d) = is_undef(v) ? d : v;
@@ -923,8 +923,8 @@ module blank_variable_tray(
     panel_u_size            = _cfg(cfg_front_panel_height, 1.5), // front panel height in U
     front_panel_top_reinforce_mm     = _cfg(cfg_front_panel_top_reinforce_mm, 5), //a reinforcing lip at the top of the panel
     front_panel_bottom_reinforce_mm  = _cfg(cfg_front_panel_bottom_reinforce_mm, 1), //same but bottom. these are on the back of the panel
-    tray_u_size             = undef, // side/base height in U. if undef, defaults to panel_u_size. if 0.6 is used, you can get 2 slides per side, 0.5 would only make the sides high enough for 1 slide
-    tray_depth_scale        = 1, // 0 to 1, fraction of rack_width. 1 = full rack_width depth (330mm), 0.5 = rack_width/2 depth (165mm), etc.
+    tray_u_size             = _cfg(cfg_tray_u_size, undef), // side/base height in U. if undef, defaults to panel_u_size. if 0.6 is used, you can get 2 slides per side, 0.5 would only make the sides high enough for 1 slide
+    tray_depth_scale        = _cfg(cfg_tray_depth_scale, 1.0), // 0 to 1, fraction of rack_width. 1 = full rack_width depth (330mm), 0.5 = rack_width/2 depth (165mm), etc.
     holes                   = 2, // mounting holes PER SIDE (2, 3, 4, or 6). I need to revisit this, as '2' would put 4 holes in each side of a 2U panel, but you might only want 2 each side (top/bottom)
     import_file             = "", //used for importing an SVG or STL/3MF onto the front panel face, see variable_front_panel_face_import() parameters below.
     import_type             = "none", //"svg", "stl", or "none"
@@ -941,17 +941,17 @@ module blank_variable_tray(
     panel_text_offset_x     = 0, //X offset for panel text from exact center. positive values move right, negative values move left.
     panel_text_offset_z     = 0, //Z offset for panel text from exact center. positive values move up, negative values move down.
     panel_text_mode         = "engrave", // "emboss" or "engrave" for the panel text
-    side_support            = 1, //0 or 1 to add gussets between front panel and sides when panel is taller than sides
-    side_support_back       = 40, //how far back the gussets extend (mm)
-    side_support_thickness  = 2.0, //normally the same as tray_side_thickness, but can be different if you want thinner gussets
-    side_support_single     = true, // if true, only add a single side support rail per-U, at the lowest position.
+    side_support            = _cfg(cfg_side_support, 1), //0 or 1 to add gussets between front panel and sides when panel is taller than sides
+    side_support_back       = _cfg(cfg_side_support_back, 40), //how far back the gussets extend (mm)
+    side_support_thickness  = _cfg(cfg_side_support_thickness, 2.0), //normally the same as tray_side_thickness, but can be different if you want thinner gussets
+    side_support_single     = _cfg(cfg_side_support_single, true), // if true, only add a single side support rail per-U, at the lowest position.
     tray_side_thickness     = _cfg(cfg_tray_side_thickness, 2.5), //thickness of the tray side walls in mm.
     front_panel_thickness   = _cfg(cfg_front_panel_thickness, 3.0), //consider your screw lengths. 3mm is usually fine for m6x16 screws.
-    back_panel              = 0, //0 or 1 to add a rear wall to make a drawer. rear wall height controlled by back_panel_height (in U).
-    back_panel_thickness    = 2.0, //the rear wall thickness, if you have back_panel=1.
-    back_panel_height       = 1.0, //in U units, converted to mm internally
-    back_panel_chamfer      = 0.0, //mm front edge chamfer on the rear wall. primary purpose is for printing overhang angle reduction.
-    back_panel_chamfer_ang  = 45.0, //degrees for the rear wall chamfer angle. 45 degrees is a good starting point, but you can adjust as needed. this is only used if back_panel_chamfer > 0.
+    back_panel              = _cfg(cfg_back_panel, 0), //0 or 1 to add a rear wall to make a drawer. rear wall height controlled by back_panel_height (in U).
+    back_panel_thickness    = _cfg(cfg_back_panel_thickness, 2.0), //the rear wall thickness, if you have back_panel=1.
+    back_panel_height       = _cfg(cfg_back_panel_height, 1.0), //in U units, converted to mm internally
+    back_panel_chamfer      = _cfg(cfg_back_panel_chamfer, 0.0), //mm front edge chamfer on the rear wall. primary purpose is for printing overhang angle reduction.
+    back_panel_chamfer_ang  = _cfg(cfg_back_panel_chamfer_ang, 45.0), //degrees for the rear wall chamfer angle. 45 degrees is a good starting point, but you can adjust as needed. this is only used if back_panel_chamfer > 0.
     tray_thickness          = _cfg(cfg_tray_thickness, 5.0), //thickness of the tray base in mm.
     rack_width              = _cfg(cfg_rack_width, 350), //this is the external width of the rack, if single-width, using this and post_width is what determines the panel and tray widths and depths.
     rack_depth              = _cfg(cfg_rack_depth, 330), //this can be different than the width
@@ -963,7 +963,7 @@ module blank_variable_tray(
     front_panel_undersizing = _cfg(cfg_front_panel_undersizing, 0.1), //mm the front panel is undersized by on each edge to ensure it doesn't interfere with other panels
     front_panel_edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0), //mm radius for front panel edges. set to 0 for sharp edges.
     tray_post_clearance     = _cfg(cfg_tray_post_clearance, 2.0), //0.5mm clearance, this makes 1mm total tray clearance. adjust as needed. modifying this might require tweaking the post_slide_cutout and hole_clearance to ensure the holes still clear properly.
-    tray_side_slides        = 1,   //0 or 1 to add side slides that go into the posts. these are designed to fit into the post 
+    tray_side_slides        = _cfg(cfg_tray_side_slides, 1),   //0 or 1 to add side slides that go into the posts. these are designed to fit into the post 
                                     //cutouts defined by post_slide_cutout/width, so adjust those dimensions if you change the slide design.
     post_slide_width        = _cfg(cfg_post_slide_width, 3.5), //*these next 2 are for the slides that go into the posts on the rack.
     tray_slide_extra_length = _cfg(cfg_tray_slide_extra_length, 0.6), //extra length for the tray slides
@@ -971,15 +971,15 @@ module blank_variable_tray(
                                    //*you would be better off adjusting the post dimensions, rather than changing the tray dimensions, 
                                    //and create posts to fit the trays. making the side slides smaller to fit would make them weaker. 
                                    //So make the post cutouts bigger instead.
-    post_slide_clearance    = 0.4, //clearance for the fit of the tray side slides into the post cutouts. adjust as needed for fit; this is separate from the tray_post_clearance to allow for different clearances on the sides vs the back of the tray if needed.
-    hole_clearance          = 0.0, //clearance around the panel holes, for screwing into the posts.
-    panel_join_clearance    = 0.3, //clearance for the side parts of the tray to panel join.
-    panel_join_thickness    = 5.0, //thickness of the panel joiner.
-    panel_join_hole_dia     = 3.5, //diameter of the screw holes for the panel to tray join.
-    panel_join_hole_offset_z = 15.875, //offset of the first panel join hole from the bottom of the front panel, in mm.
-    panel_join_cs_dia       = 7.0, //countersink the panel join holes on the outer faces.
-    panel_join_length       = 15.0, //length of the panel join in the Y direction.
-    panel_join_offset_from_edge = 10.0 //distance from the front/back edge of the joiner length to the center of the panel join holes.
+    post_slide_clearance    = _cfg(cfg_post_slide_clearance, 0.4), //clearance for the fit of the tray side slides into the post cutouts. adjust as needed for fit; this is separate from the tray_post_clearance to allow for different clearances on the sides vs the back of the tray if needed.
+    hole_clearance          = _cfg(cfg_hole_clearance, 0.0), //clearance around the panel holes, for screwing into the posts.
+    panel_join_clearance    = _cfg(cfg_panel_join_clearance, 0.3), //clearance for the side parts of the tray to panel join.
+    panel_join_thickness    = _cfg(cfg_panel_join_thickness, 5.0), //thickness of the panel joiner.
+    panel_join_hole_dia     = _cfg(cfg_panel_join_hole_dia, 3.5), //diameter of the screw holes for the panel to tray join.
+    panel_join_hole_offset_z = _cfg(cfg_panel_join_hole_offset_z, 15.875), //offset of the first panel join hole from the bottom of the front panel, in mm.
+    panel_join_cs_dia       = _cfg(cfg_panel_join_cs_dia, 7.0), //countersink the panel join holes on the outer faces.
+    panel_join_length       = _cfg(cfg_panel_join_length, 15.0), //length of the panel join in the Y direction.
+    panel_join_offset_from_edge = _cfg(cfg_panel_join_offset_from_edge, 10.0) //distance from the front/back edge of the joiner length to the center of the panel join holes.
 ) {
     // Derived flags — drive what geometry gets rendered.
     is_split_mode  = (mode == "split_panel_show" || mode == "split_panel_panel" || mode == "split_panel_tray");

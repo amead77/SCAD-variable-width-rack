@@ -35,7 +35,7 @@
 /**
 //next 2 lines used only by my 'on save' script. can be ignored otherwise.
 //AUTO-V
-version = "v0.1-2026/06/14r01";
+version = "v0.1-2026/06/14r16";
 **/
 
 include <parts/rack posts.scad>;
@@ -60,8 +60,8 @@ post_u_height = 6;
 // 1 for double wide, 0 for single wide.
 post_doublewide = 1; // [0, 1]
 
-//0 = none, 1 = left, 2 = right, 3 = both.
-slide_side = 0;
+//0 = none, 1 = left, 2 = right, 3 = both. Affects both the posts and trays.
+slide_side = 3;
 
 
 //this is for joining rails or header/footer joins. creates a cone on the top of the post, and a matching cone on the bottom of the joiner, to allow them to slot together for easier assembly
@@ -168,7 +168,7 @@ tray_post_clearance = 2.0; //0.01
 // thickness of the side of the tray, the wall.
 tray_side_thickness = 2.5; //0.1
 tray_slide_thickness = post_slide_cutout - hole_clearance;
-tray_slide_extra_length = 0.6; //0.01
+tray_slide_extra_length = 0.8; //0.01
 tray_side_slides = (slide_side == 1 || slide_side == 3) ? 1 : 0; //this is for whether to add the slide on the left side of the tray, same for right side below.
 
 //this is in hole spacing, 1 = 1 hole up, 2 = 2 holes up etc. 0.25 for a low profile tray. Experiment with the sizes.
@@ -558,7 +558,34 @@ As you scroll down you'll see all the parts being created and positioned.
         //    blank_1U_front_panel(holes = 3);
         //}
             color("cyan") {
-                blank_variable_tray(panel_u_size = 1, tray_u_size = 0.6, tray_depth_scale = 1, back_panel = tray_back_panel, front_panel_top_reinforce_mm = front_panel_top_reinforce_mm, front_panel_bottom_reinforce_mm = front_panel_bottom_reinforce_mm, front_panel_thickness = front_panel_thickness, front_panel_undersizing = front_panel_undersizing, front_panel_edge_radius = front_panel_edge_radius, holes = front_panel_hole_count, tray_thickness = tray_thickness, tray_side_thickness = tray_side_thickness, tray_post_clearance = tray_post_clearance, tray_side_slides = tray_side_slides, rack_width = rack_width, rack_depth = rack_depth, post_width = post_width, hole_d = hole_d, hole_offset_z = hole_offset_z, hole_spacing = hole_spacing, u_height = u_height, post_slide_width = post_slide_width, post_slide_cutout = post_slide_cutout, tray_slide_extra_length = tray_slide_extra_length, hole_clearance = hole_clearance);
+                blank_variable_tray(
+                    panel_u_size = 1, 
+                    tray_u_size = 0.6, 
+                    tray_depth_scale = 1, 
+                    back_panel = tray_back_panel, 
+                    front_panel_top_reinforce_mm = front_panel_top_reinforce_mm, 
+                    front_panel_bottom_reinforce_mm = front_panel_bottom_reinforce_mm, 
+                    front_panel_thickness = front_panel_thickness, 
+                    front_panel_undersizing = front_panel_undersizing, 
+                    front_panel_edge_radius = front_panel_edge_radius, 
+                    holes = front_panel_hole_count, 
+                    tray_thickness = tray_thickness, 
+                    tray_side_thickness = tray_side_thickness, 
+                    tray_post_clearance = tray_post_clearance, 
+                    tray_side_slides = tray_side_slides, 
+                    rack_width = rack_width, 
+                    rack_depth = rack_depth, 
+                    post_width = post_width, 
+                    hole_d = hole_d, 
+                    hole_offset_z = hole_offset_z, 
+                    hole_spacing = hole_spacing, 
+                    u_height = u_height, 
+                    post_slide_width = post_slide_width, 
+                    post_slide_cutout = post_slide_cutout, 
+                    tray_slide_extra_length = tray_slide_extra_length, 
+                    hole_clearance = hole_clearance
+                );
+
 
                 //blank_1U_tray(tray_side_height, front_panel_edge_radius, front_panel_hole_count);
             }

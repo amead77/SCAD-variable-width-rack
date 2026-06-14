@@ -7,7 +7,7 @@
 /*
 // next 2 lines used only by my 'on save' script. can be ignored otherwise.
 // AUTO-V
-version = "v0.1-2026/06/14r00";
+version = "v0.1-2026/06/14r02";
 */
 
 include <../parts/blank variable tray.scad>;
@@ -95,6 +95,8 @@ module dell_tray(
         rack_depth  = _cfg(cfg_rack_depth, 330),
     panel_u_size = 3,
         front_panel_top_reinforce_mm     = _cfg(cfg_front_panel_top_reinforce_mm, 10),
+    tray_slide_extra_length = _cfg(cfg_tray_slide_extra_length, 0.8),
+    front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0),
     front_panel_bottom_reinforce_mm  = 0,
     tray_u_size = 1, 
     tray_depth_scale = 1.0,
