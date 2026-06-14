@@ -48,8 +48,6 @@ include <parts/rack side panel.scad>;
 //use <parts/rack side panel.scad>;
 include <parts-optional/dell optiplex 3080.scad>;
 
-function _cfg(v, d) = is_undef(v) ? d : v;
-
 // Chose the part to make, or assembly to see all
 part = "assembly"; // [assembly, post, base joiner, top joiner, variable tray, halfUpanel, 1U panel, 2U panel, variable panel, dell optiplex 3080, post joins, um106x, rpi5, side panel]
 
@@ -57,71 +55,72 @@ part = "assembly"; // [assembly, post, base joiner, top joiner, variable tray, h
 /* [Posts and common spacing] */
 
 //how many U high
-post_u_height = _cfg(cfg_post_u_height, 6);
+post_u_height = 6;
 
 // 1 for double wide, 0 for single wide.
-post_doublewide = _cfg(cfg_post_doublewide, 1); // [0, 1]
+post_doublewide = 1; // [0, 1]
 
 //0 = none, 1 = left, 2 = right, 3 = both.
-slide_side = _cfg(cfg_slide_side, 0);
+slide_side = 0;
 
 
 //this is for joining rails or header/footer joins. creates a cone on the top of the post, and a matching cone on the bottom of the joiner, to allow them to slot together for easier assembly
-cones = _cfg(cfg_cones, 1); // [0, 1]
+cones = 1; // [0, 1]
 
 // set to 0 to not include the footer, 1 to include it. The footer is a small piece at the bottom of the rack
-footer_include = _cfg(cfg_footer_include, 1); // [0, 1]
+footer_include = 1; // [0, 1]
 
 // if you include the header and or footer, this adds a single extra piece to top and bottom of the posts, which is for the joiner to attach to
-header_include = _cfg(cfg_header_include, 1); // [0, 1]
+header_include = 1; // [0, 1]
 
 // default post and joiner dimensions that used to come transitively from rack defines.
-post_width = _cfg(cfg_post_width, 15.875); //0.001
-u_height = _cfg(cfg_u_height, 44.5); //0.1
-hole_offset_z = _cfg(cfg_hole_offset_z, 12.7); //0.1
-hole_spacing = _cfg(cfg_hole_spacing, 15.875); //0.001
-post_slide_width = _cfg(cfg_post_slide_width, 2.8); //0.1
-post_slide_cutout = _cfg(cfg_post_slide_cutout, 4.6); //0.1
-footer_height = _cfg(cfg_footer_height, 12.7); //0.1
-header_height = _cfg(cfg_header_height, 12.7); //0.1
-post_cone_base_diameter = _cfg(cfg_post_cone_base_diameter, 10.0); //0.1
-post_cone_top_diameter = _cfg(cfg_post_cone_top_diameter, 4.0); //0.1
-post_cone_height = _cfg(cfg_post_cone_height, 2.0); //0.1
-post_top_cone_clearance = _cfg(cfg_post_top_cone_clearance, 0.1); //0.1
+post_width = 15.875; //0.001
+u_height = 44.5; //0.1
+hole_offset_z = 12.7; //0.1
+hole_spacing = 15.875; //0.001
+post_slide_width = 3.5; //0.1
+post_slide_cutout = 4.0; //0.1
+post_slide_cutout_clearance = 1.5; //0.1
+footer_height = 12.7; //0.1
+header_height = 12.7; //0.1
+post_cone_base_diameter = 10.0; //0.1
+post_cone_top_diameter = 4.0; //0.1
+post_cone_height = 2.0; //0.1
+post_top_cone_clearance = 0.1; //0.1
 
 //mm clearance around the 'oles
-hole_clearance = _cfg(cfg_hole_clearance, 0.3); //0.01
+hole_clearance = 0.3; //0.01
 
 //screw holes dia
-hole_d = _cfg(cfg_hole_d, 6.0 + hole_clearance);
+hole_d = 6.3; //0.01
 
 //10mm for m6
 //nut_diameter = 10.0 + hole_clearance; 
 
 //5mm for m6 ** I increased this from 5 to 6 because my screws are a bit stumpy. extra 1mm embeds it deeper. (that's what she said)
-nut_thickness = _cfg(cfg_nut_thickness, 6.0 + hole_clearance);
+nut_thickness = 6.3; //0.01
 
 
 //rack depth
-rack_depth = _cfg(cfg_rack_depth, 330.0); //0.1
+rack_depth = 330.0; //0.1
 
 //rack width, bear in mind this is outer edge of left post to outer edge of right post, so if you are using double wide posts, or your posts are wider than 15.875mm, you will need to increase this to ensure the trays fit properly. also, if you are using a lot of clearance in the trays, you might need to increase this to ensure the trays fit properly.
-rack_width = _cfg(cfg_rack_width, 350); //0.1
+rack_width = 350; //0.1
 
 /* [bases, tops, headers, footers.] */
 
 //this is how many supports the base and top joins have. you can have more than just the 4 corners.
-base_support_count = _cfg(cfg_base_support_count, 3);
+base_support_count = 3;
 
 // the top beam for connecting 2 posts/rails together, front to rear.
-header_top_beam_thickness = _cfg(cfg_header_top_beam_thickness, 10.0); // 0.1
+header_top_beam_thickness = 10.0; // 0.1
 // the base beam for connecting 2 posts/rails together, front to rear.
-footer_base_beam_thickness = _cfg(cfg_footer_base_beam_thickness, 5.0); // 0.1
+footer_base_beam_thickness = 5.0; // 0.1
 
 
 //a joining piece for front and rear posts/rails. Recommended you use cones on the posts and these.
-base_join = _cfg(cfg_base_join, 1); // [0, 1]
-top_join = _cfg(cfg_top_join, 1); // [0, 1]
+base_join = 1; // [0, 1]
+top_join = 1; // [0, 1]
 
 
 /* [Front panel.] */
@@ -131,55 +130,62 @@ top_join = _cfg(cfg_top_join, 1); // [0, 1]
 // is accepted, but 2.5 will not be enterable]
 
 // rounding of the front panel edges. set to 0 for square edges.
-front_panel_edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0); // 0.01
+front_panel_edge_radius = 2.0; // 0.01
 
 // how thick the front panel is, go too thick and your screws might not reach.
-front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0); // 0.01
+front_panel_thickness = 3.0; // 0.01
+
+// undersize applied to the front panel edges for fit.
+front_panel_undersizing = 0.1; // 0.01
 
 //this is per side. 2 or 3 or 4 or 6. for certain panels and hole spacing just play with this.
-front_panel_hole_count = _cfg(cfg_front_panel_hole_count, 2);
+front_panel_hole_count = 2;
 
 // this is how many U high the front panel is. 1 = 1U high, 2 = 2U high etc.
-front_panel_height = _cfg(cfg_front_panel_height, 1.5); //0.1
+front_panel_height = 1.5; //0.1
 
 //adds a reinforcing lip to the top of the front panel, which is where the most stress is when pulling on the tray. this is in mm, and adds to the height of the front panel, so a 1U panel with a 10mm reinforce will be 1U + 10mm high. adjust as needed, but I found that for a 1U panel, 10mm was good for my prints and materials.
-front_panel_top_reinforce_mm = _cfg(cfg_front_panel_top_reinforce_mm, 5); // 0.1
+front_panel_top_reinforce_mm = 5; // 0.1
+
+// same as above but on the bottom rear of the panel.
+front_panel_bottom_reinforce_mm = 1; // 0.1
 
 //a blanking panel and reinforcement. 0.5U high
-base_panel = _cfg(cfg_base_panel, 1); // [0, 1]
+base_panel = 1; // [0, 1]
 //a blanking panel and reinforcement. 0.5U high
-top_panel = _cfg(cfg_top_panel, 1); // [0, 1]
+top_panel = 1; // [0, 1]
 
 
 // ** these are the basic setup for the trays, the trays also use the defines from the front panel.
 /* [Trays.] */
 
 // how thick the tray base is.
-//tray_thickness = 5.0; 
+tray_thickness = 5.0; //0.01
 
 //clearance between trays and posts. added to BOTH sides.
-//tray_post_clearance = 0.5; 
+tray_post_clearance = 2.0; //0.01
 
 // thickness of the side of the tray, the wall.
-tray_side_thickness = _cfg(cfg_tray_side_thickness, 2.5); //0.1
+tray_side_thickness = 2.5; //0.1
 tray_slide_thickness = post_slide_cutout - hole_clearance;
+tray_slide_extra_length = 0.6; //0.01
 tray_side_slides = (slide_side == 1 || slide_side == 3) ? 1 : 0; //this is for whether to add the slide on the left side of the tray, same for right side below.
 
 //this is in hole spacing, 1 = 1 hole up, 2 = 2 holes up etc. 0.25 for a low profile tray. Experiment with the sizes.
-tray_side_height = _cfg(cfg_tray_side_height, 1.25); //0.01
+tray_side_height = 1.25; //0.01
 
 // set to 0 for no rear panel, 1 for a rear panel. this creates a drawer
-tray_back_panel = _cfg(cfg_tray_back_panel, 0); // [0, 1]
+tray_back_panel = 0; // [0, 1]
 
 // how far back the tray projects
-tray_y = _cfg(cfg_tray_y, 0.99); //0.01
+tray_y = 0.99; //0.01
 
 //this is just for the assembly demo. has no other function other than to show a tray partially slid out.
-tray_slide_out = _cfg(cfg_tray_slide_out, 150);
+tray_slide_out = 150;
 
 /* [Side Panel] */
 // set to 1 to add the side panel, 0 for no side panel. the side panel is designed to work with the double wide posts, but can be used with single wide and longer screws if you want.
-add_side_panel = _cfg(cfg_add_side_panel, 1); // [0, 1]
+add_side_panel = 1; // [0, 1]
 
 
 module side_panel_ass() {
@@ -215,12 +221,25 @@ As you scroll down you'll see all the parts being created and positioned.
                                 rail_1u_holes(
                                     slide_side = 2, 
                                     doublewide = post_doublewide, 
-                                    post_u_height, 
-                                    cones,
+                                    post_height = post_u_height,
+                                    v_post_cones = cones,
+                                    include_footer = footer_include,
+                                    include_header = header_include,
+                                    post_width = post_width,
+                                    u_height = u_height,
                                     post_slide_width = post_slide_width,
                                     post_slide_cutout = post_slide_cutout,
+                                    post_slide_cutout_clearance = post_slide_cutout_clearance,
                                     hole_d = hole_d,
-                                    nut_thickness = nut_thickness
+                                    hole_offset_z = hole_offset_z,
+                                    hole_spacing = hole_spacing,
+                                    nut_thickness = nut_thickness,
+                                    footer_height = footer_height,
+                                    header_height = header_height,
+                                    post_cone_base_diameter = post_cone_base_diameter,
+                                    post_cone_top_diameter = post_cone_top_diameter,
+                                    post_cone_height = post_cone_height,
+                                    post_top_cone_clearance = post_top_cone_clearance
                                 );
                             }
                         }
@@ -228,12 +247,25 @@ As you scroll down you'll see all the parts being created and positioned.
                         rail_1u_holes(
                             slide_side = 1, 
                             doublewide = post_doublewide, 
-                            post_u_height, 
-                            cones,
+                            post_height = post_u_height,
+                            v_post_cones = cones,
+                            include_footer = footer_include,
+                            include_header = header_include,
+                            post_width = post_width,
+                            u_height = u_height,
                             post_slide_width = post_slide_width,
                             post_slide_cutout = post_slide_cutout,
+                            post_slide_cutout_clearance = post_slide_cutout_clearance,
                             hole_d = hole_d,
-                            nut_thickness = nut_thickness
+                            hole_offset_z = hole_offset_z,
+                            hole_spacing = hole_spacing,
+                            nut_thickness = nut_thickness,
+                            footer_height = footer_height,
+                            header_height = header_height,
+                            post_cone_base_diameter = post_cone_base_diameter,
+                            post_cone_top_diameter = post_cone_top_diameter,
+                            post_cone_height = post_cone_height,
+                            post_top_cone_clearance = post_top_cone_clearance
                         );
                     }
                 }
@@ -245,12 +277,25 @@ As you scroll down you'll see all the parts being created and positioned.
                                 rail_1u_holes(
                                     slide_side = 2, 
                                     doublewide = post_doublewide, 
-                                    post_u_height, 
-                                    cones,
+                                    post_height = post_u_height,
+                                    v_post_cones = cones,
+                                    include_footer = footer_include,
+                                    include_header = header_include,
+                                    post_width = post_width,
+                                    u_height = u_height,
                                     post_slide_width = post_slide_width,
                                     post_slide_cutout = post_slide_cutout,
+                                    post_slide_cutout_clearance = post_slide_cutout_clearance,
                                     hole_d = hole_d,
-                                    nut_thickness = nut_thickness
+                                    hole_offset_z = hole_offset_z,
+                                    hole_spacing = hole_spacing,
+                                    nut_thickness = nut_thickness,
+                                    footer_height = footer_height,
+                                    header_height = header_height,
+                                    post_cone_base_diameter = post_cone_base_diameter,
+                                    post_cone_top_diameter = post_cone_top_diameter,
+                                    post_cone_height = post_cone_height,
+                                    post_top_cone_clearance = post_top_cone_clearance
                                 );
                             }
                         }
@@ -258,12 +303,25 @@ As you scroll down you'll see all the parts being created and positioned.
                         rail_1u_holes(
                             slide_side = 1, 
                             doublewide = post_doublewide, 
-                            post_u_height, 
-                            cones,
+                            post_height = post_u_height,
+                            v_post_cones = cones,
+                            include_footer = footer_include,
+                            include_header = header_include,
+                            post_width = post_width,
+                            u_height = u_height,
                             post_slide_width = post_slide_width,
                             post_slide_cutout = post_slide_cutout,
+                            post_slide_cutout_clearance = post_slide_cutout_clearance,
                             hole_d = hole_d,
-                            nut_thickness = nut_thickness
+                            hole_offset_z = hole_offset_z,
+                            hole_spacing = hole_spacing,
+                            nut_thickness = nut_thickness,
+                            footer_height = footer_height,
+                            header_height = header_height,
+                            post_cone_base_diameter = post_cone_base_diameter,
+                            post_cone_top_diameter = post_cone_top_diameter,
+                            post_cone_height = post_cone_height,
+                            post_top_cone_clearance = post_top_cone_clearance
                         );
                     }
                 }
@@ -277,12 +335,25 @@ As you scroll down you'll see all the parts being created and positioned.
                             rail_1u_holes(
                                 slide_side = 1, 
                                 doublewide = post_doublewide, 
-                                post_u_height, 
-                                cones,
+                                post_height = post_u_height,
+                                v_post_cones = cones,
+                                include_footer = footer_include,
+                                include_header = header_include,
+                                post_width = post_width,
+                                u_height = u_height,
                                 post_slide_width = post_slide_width,
                                 post_slide_cutout = post_slide_cutout,
+                                post_slide_cutout_clearance = post_slide_cutout_clearance,
                                 hole_d = hole_d,
-                                nut_thickness = nut_thickness
+                                hole_offset_z = hole_offset_z,
+                                hole_spacing = hole_spacing,
+                                nut_thickness = nut_thickness,
+                                footer_height = footer_height,
+                                header_height = header_height,
+                                post_cone_base_diameter = post_cone_base_diameter,
+                                post_cone_top_diameter = post_cone_top_diameter,
+                                post_cone_height = post_cone_height,
+                                post_top_cone_clearance = post_top_cone_clearance
                             );
                         }
                     }
@@ -290,12 +361,25 @@ As you scroll down you'll see all the parts being created and positioned.
                     rail_1u_holes(
                         slide_side = 2, 
                         doublewide = post_doublewide, 
-                        post_u_height, 
-                        cones,
+                        post_height = post_u_height,
+                        v_post_cones = cones,
+                        include_footer = footer_include,
+                        include_header = header_include,
+                        post_width = post_width,
+                        u_height = u_height,
                         post_slide_width = post_slide_width,
                         post_slide_cutout = post_slide_cutout,
+                        post_slide_cutout_clearance = post_slide_cutout_clearance,
                         hole_d = hole_d,
-                        nut_thickness = nut_thickness
+                        hole_offset_z = hole_offset_z,
+                        hole_spacing = hole_spacing,
+                        nut_thickness = nut_thickness,
+                        footer_height = footer_height,
+                        header_height = header_height,
+                        post_cone_base_diameter = post_cone_base_diameter,
+                        post_cone_top_diameter = post_cone_top_diameter,
+                        post_cone_height = post_cone_height,
+                        post_top_cone_clearance = post_top_cone_clearance
                     );
                 }
             }
@@ -307,16 +391,16 @@ As you scroll down you'll see all the parts being created and positioned.
         if (base_join == 1) {
             color("blue") {
                 if (post_doublewide == 0) {
-                    base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness);
+                    base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness, post_width = post_width, rack_width = rack_width, rack_depth = rack_depth, footer_height = footer_height, header_height = header_height, hole_offset_z = hole_offset_z, hole_d = hole_d, nut_thickness = nut_thickness, post_cone_base_diameter = post_cone_base_diameter, post_cone_top_diameter = post_cone_top_diameter, post_cone_height = post_cone_height, post_top_cone_clearance = post_top_cone_clearance);
                     translate([rack_width - post_width, 0, 0]) {
-                        base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness);
+                        base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness, post_width = post_width, rack_width = rack_width, rack_depth = rack_depth, footer_height = footer_height, header_height = header_height, hole_offset_z = hole_offset_z, hole_d = hole_d, nut_thickness = nut_thickness, post_cone_base_diameter = post_cone_base_diameter, post_cone_top_diameter = post_cone_top_diameter, post_cone_height = post_cone_height, post_top_cone_clearance = post_top_cone_clearance);
                     }
                 } else {
                     translate([-post_width, 0, 0]) {
-                        base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness);
+                        base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness, post_width = post_width, rack_width = rack_width, rack_depth = rack_depth, footer_height = footer_height, header_height = header_height, hole_offset_z = hole_offset_z, hole_d = hole_d, nut_thickness = nut_thickness, post_cone_base_diameter = post_cone_base_diameter, post_cone_top_diameter = post_cone_top_diameter, post_cone_height = post_cone_height, post_top_cone_clearance = post_top_cone_clearance);
                     }
                     translate([rack_width - post_width, 0, 0]) {
-                        base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness);
+                        base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness, post_width = post_width, rack_width = rack_width, rack_depth = rack_depth, footer_height = footer_height, header_height = header_height, hole_offset_z = hole_offset_z, hole_d = hole_d, nut_thickness = nut_thickness, post_cone_base_diameter = post_cone_base_diameter, post_cone_top_diameter = post_cone_top_diameter, post_cone_height = post_cone_height, post_top_cone_clearance = post_top_cone_clearance);
                     }
                 }
             }
@@ -326,14 +410,14 @@ As you scroll down you'll see all the parts being created and positioned.
         if (base_panel == 1) {
             translate([0, -front_panel_thickness, -hole_offset_z*2]) {
                 color("orange") {
-                    blank_05U_front_panel(rack_width = rack_width);
+                    blank_05U_front_panel(rack_width = rack_width, post_width = post_width, front_panel_thickness = front_panel_thickness, front_panel_undersizing = front_panel_undersizing, front_panel_edge_radius = front_panel_edge_radius, hole_d = hole_d, hole_offset_z = hole_offset_z);
                 }
             }
             //also put on on the rear, for added support
              translate([rack_width, rack_depth+front_panel_thickness, -hole_offset_z*2]) {
                 rotate([0,0,180]) {
                     color("orange") {
-                        blank_05U_front_panel(rack_width = rack_width);
+                        blank_05U_front_panel(rack_width = rack_width, post_width = post_width, front_panel_thickness = front_panel_thickness, front_panel_undersizing = front_panel_undersizing, front_panel_edge_radius = front_panel_edge_radius, hole_d = hole_d, hole_offset_z = hole_offset_z);
                     }
                 }
             }
@@ -347,33 +431,63 @@ As you scroll down you'll see all the parts being created and positioned.
                 if (post_doublewide == 0) {
                     translate([0, 0, u_height*post_u_height]) {
                         base_joiner(
-                            //rack_width = 330,
-                            //rack_depth = 200,
                             doublewide = post_doublewide, 
                             bottom = 0, 
                             supports = base_support_count, 
-                            beam_thickness = header_top_beam_thickness
+                            beam_thickness = header_top_beam_thickness,
+                            post_width = post_width,
+                            rack_width = rack_width,
+                            rack_depth = rack_depth,
+                            footer_height = footer_height,
+                            header_height = header_height,
+                            hole_offset_z = hole_offset_z,
+                            hole_d = hole_d,
+                            nut_thickness = nut_thickness,
+                            post_cone_base_diameter = post_cone_base_diameter,
+                            post_cone_top_diameter = post_cone_top_diameter,
+                            post_cone_height = post_cone_height,
+                            post_top_cone_clearance = post_top_cone_clearance
                         );
                     }
                     translate([rack_width - post_width, 0, u_height*post_u_height]) {
                         base_joiner(
-                            //rack_width = 330,
-                            //rack_depth = 200,
                             doublewide = post_doublewide, 
                             bottom = 0, 
                             supports = base_support_count, 
-                            beam_thickness = header_top_beam_thickness
+                            beam_thickness = header_top_beam_thickness,
+                            post_width = post_width,
+                            rack_width = rack_width,
+                            rack_depth = rack_depth,
+                            footer_height = footer_height,
+                            header_height = header_height,
+                            hole_offset_z = hole_offset_z,
+                            hole_d = hole_d,
+                            nut_thickness = nut_thickness,
+                            post_cone_base_diameter = post_cone_base_diameter,
+                            post_cone_top_diameter = post_cone_top_diameter,
+                            post_cone_height = post_cone_height,
+                            post_top_cone_clearance = post_top_cone_clearance
                         );
                     }
                 } else { //doublewide
                     translate([-post_width, 0, u_height*post_u_height]) {
                         base_joiner(
-                            //rack_width = 300,
-                            //rack_depth = 330,
                             doublewide = post_doublewide, 
                             bottom = 0, 
                             supports = base_support_count, 
-                            beam_thickness = header_top_beam_thickness
+                            beam_thickness = header_top_beam_thickness,
+                            post_width = post_width,
+                            rack_width = rack_width,
+                            rack_depth = rack_depth,
+                            footer_height = footer_height,
+                            header_height = header_height,
+                            hole_offset_z = hole_offset_z,
+                            hole_d = hole_d,
+                            nut_thickness = nut_thickness,
+                            post_cone_base_diameter = post_cone_base_diameter,
+                            post_cone_top_diameter = post_cone_top_diameter,
+                            post_cone_height = post_cone_height,
+                            post_top_cone_clearance = post_top_cone_clearance
                         );
                     }
                     translate([rack_width - post_width, 0, u_height*post_u_height]) {
@@ -381,7 +495,19 @@ As you scroll down you'll see all the parts being created and positioned.
                             doublewide = post_doublewide, 
                             bottom = 0, 
                             supports = base_support_count, 
-                            beam_thickness = header_top_beam_thickness
+                            beam_thickness = header_top_beam_thickness,
+                            post_width = post_width,
+                            rack_width = rack_width,
+                            rack_depth = rack_depth,
+                            footer_height = footer_height,
+                            header_height = header_height,
+                            hole_offset_z = hole_offset_z,
+                            hole_d = hole_d,
+                            nut_thickness = nut_thickness,
+                            post_cone_base_diameter = post_cone_base_diameter,
+                            post_cone_top_diameter = post_cone_top_diameter,
+                            post_cone_height = post_cone_height,
+                            post_top_cone_clearance = post_top_cone_clearance
                         );
                     }
                 }
@@ -392,7 +518,7 @@ As you scroll down you'll see all the parts being created and positioned.
         if (top_panel == 1) {
             translate([0, -front_panel_thickness, (u_height*post_u_height)]) {
                 color("orange") {
-                    blank_05U_front_panel(rack_width = rack_width);
+                    blank_05U_front_panel(rack_width = rack_width, post_width = post_width, front_panel_thickness = front_panel_thickness, front_panel_undersizing = front_panel_undersizing, front_panel_edge_radius = front_panel_edge_radius, hole_d = hole_d, hole_offset_z = hole_offset_z);
                 }
             }
         }
@@ -402,7 +528,7 @@ As you scroll down you'll see all the parts being created and positioned.
          translate([rack_width, rack_depth+front_panel_thickness, (u_height*post_u_height)]) {
             rotate([0,0,180]) {
                 color("orange") {
-                    blank_05U_front_panel(rack_width = rack_width);
+                        blank_05U_front_panel(rack_width = rack_width, post_width = post_width, front_panel_thickness = front_panel_thickness, front_panel_undersizing = front_panel_undersizing, front_panel_edge_radius = front_panel_edge_radius, hole_d = hole_d, hole_offset_z = hole_offset_z);
                 }
             }
         }
@@ -432,7 +558,7 @@ As you scroll down you'll see all the parts being created and positioned.
         //    blank_1U_front_panel(holes = 3);
         //}
             color("cyan") {
-                blank_variable_tray(1, 0.6, 1, back_panel = tray_back_panel, rack_width = rack_width);
+                blank_variable_tray(panel_u_size = 1, tray_u_size = 0.6, tray_depth_scale = 1, back_panel = tray_back_panel, front_panel_top_reinforce_mm = front_panel_top_reinforce_mm, front_panel_bottom_reinforce_mm = front_panel_bottom_reinforce_mm, front_panel_thickness = front_panel_thickness, front_panel_undersizing = front_panel_undersizing, front_panel_edge_radius = front_panel_edge_radius, holes = front_panel_hole_count, tray_thickness = tray_thickness, tray_side_thickness = tray_side_thickness, tray_post_clearance = tray_post_clearance, tray_side_slides = tray_side_slides, rack_width = rack_width, rack_depth = rack_depth, post_width = post_width, hole_d = hole_d, hole_offset_z = hole_offset_z, hole_spacing = hole_spacing, u_height = u_height, post_slide_width = post_slide_width, post_slide_cutout = post_slide_cutout, tray_slide_extra_length = tray_slide_extra_length, hole_clearance = hole_clearance);
 
                 //blank_1U_tray(tray_side_height, front_panel_edge_radius, front_panel_hole_count);
             }
@@ -524,7 +650,7 @@ if (part == "assembly") {
 // the post, with holes and slides if selected.
 if (part == "post") {
     render() {
-        rail_1u_holes(slide_side = slide_side, doublewide = post_doublewide, post_u_height, cones);
+        rail_1u_holes(slide_side = slide_side, doublewide = post_doublewide, post_height = post_u_height, v_post_cones = cones, include_footer = footer_include, include_header = header_include, post_width = post_width, u_height = u_height, hole_d = hole_d, hole_offset_z = hole_offset_z, hole_spacing = hole_spacing, nut_thickness = nut_thickness, post_slide_width = post_slide_width, post_slide_cutout = post_slide_cutout, post_slide_cutout_clearance = post_slide_cutout_clearance, footer_height = footer_height, header_height = header_height, post_cone_base_diameter = post_cone_base_diameter, post_cone_top_diameter = post_cone_top_diameter, post_cone_height = post_cone_height, post_top_cone_clearance = post_top_cone_clearance);
     }
 }
 
@@ -532,10 +658,10 @@ if (part == "post") {
 if (part == "base joiner") {
     render() {
         if (post_doublewide == 0) {
-            base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness);
+            base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness, post_width = post_width, rack_width = rack_width, rack_depth = rack_depth, footer_height = footer_height, header_height = header_height, hole_offset_z = hole_offset_z, hole_d = hole_d, nut_thickness = nut_thickness, post_cone_base_diameter = post_cone_base_diameter, post_cone_top_diameter = post_cone_top_diameter, post_cone_height = post_cone_height, post_top_cone_clearance = post_top_cone_clearance);
         } else {
             translate([-post_width, 0, 0]) {
-                base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness);
+                base_joiner(doublewide = post_doublewide, supports = base_support_count, bottom = 1, beam_thickness = footer_base_beam_thickness, post_width = post_width, rack_width = rack_width, rack_depth = rack_depth, footer_height = footer_height, header_height = header_height, hole_offset_z = hole_offset_z, hole_d = hole_d, nut_thickness = nut_thickness, post_cone_base_diameter = post_cone_base_diameter, post_cone_top_diameter = post_cone_top_diameter, post_cone_height = post_cone_height, post_top_cone_clearance = post_top_cone_clearance);
             }
         }
     }
@@ -545,10 +671,10 @@ if (part == "base joiner") {
 if (part == "top joiner") {
     render() {
         if (post_doublewide == 0) {
-            base_joiner(doublewide = post_doublewide, bottom = 0, supports = base_support_count, beam_thickness = header_top_beam_thickness, rack_depth = rack_depth);
+            base_joiner(doublewide = post_doublewide, bottom = 0, supports = base_support_count, beam_thickness = header_top_beam_thickness, post_width = post_width, rack_width = rack_width, rack_depth = rack_depth, footer_height = footer_height, header_height = header_height, hole_offset_z = hole_offset_z, hole_d = hole_d, nut_thickness = nut_thickness, post_cone_base_diameter = post_cone_base_diameter, post_cone_top_diameter = post_cone_top_diameter, post_cone_height = post_cone_height, post_top_cone_clearance = post_top_cone_clearance);
         } else {
             translate([-post_width, 0, 0]) {
-                base_joiner(doublewide = post_doublewide, bottom = 0, supports = base_support_count, beam_thickness = header_top_beam_thickness, rack_depth = rack_depth);
+                base_joiner(doublewide = post_doublewide, bottom = 0, supports = base_support_count, beam_thickness = header_top_beam_thickness, post_width = post_width, rack_width = rack_width, rack_depth = rack_depth, footer_height = footer_height, header_height = header_height, hole_offset_z = hole_offset_z, hole_d = hole_d, nut_thickness = nut_thickness, post_cone_base_diameter = post_cone_base_diameter, post_cone_top_diameter = post_cone_top_diameter, post_cone_height = post_cone_height, post_top_cone_clearance = post_top_cone_clearance);
             }
         }
     }
@@ -557,7 +683,7 @@ if (part == "top joiner") {
 // create a basic tray, takes the dimensions from the customiser.
 if (part == "variable tray") {
     render() {
-        blank_variable_tray(panel_u_size = front_panel_height, tray_u_size = tray_side_height, holes = front_panel_hole_count, back_panel = tray_back_panel, tray_depth_scale = tray_y);
+        blank_variable_tray(panel_u_size = front_panel_height, front_panel_top_reinforce_mm = front_panel_top_reinforce_mm, front_panel_bottom_reinforce_mm = front_panel_bottom_reinforce_mm, tray_u_size = tray_side_height, holes = front_panel_hole_count, back_panel = tray_back_panel, tray_depth_scale = tray_y, front_panel_thickness = front_panel_thickness, front_panel_undersizing = front_panel_undersizing, front_panel_edge_radius = front_panel_edge_radius, tray_thickness = tray_thickness, tray_side_thickness = tray_side_thickness, tray_post_clearance = tray_post_clearance, tray_side_slides = tray_side_slides, rack_width = rack_width, rack_depth = rack_depth, post_width = post_width, hole_d = hole_d, u_height = u_height, hole_offset_z = hole_offset_z, hole_spacing = hole_spacing, post_slide_width = post_slide_width, post_slide_cutout = post_slide_cutout, tray_slide_extra_length = tray_slide_extra_length, hole_clearance = hole_clearance);
     }
 }
 
@@ -565,28 +691,28 @@ if (part == "variable tray") {
 // create the 0.5U front panel, which is actually not 0.5U, but is designed to join the top of the posts to the headers/footers.
 if (part == "halfUpanel") {
     color("orange") {
-        blank_05U_front_panel(rack_width = rack_width);
+        blank_05U_front_panel(rack_width = rack_width, post_width = post_width, front_panel_thickness = front_panel_thickness, front_panel_undersizing = front_panel_undersizing, front_panel_edge_radius = front_panel_edge_radius, hole_d = hole_d, hole_offset_z = hole_offset_z);
     }
 }
 
 // create the 1U front panel, with holes based on the customiser.
 if (part == "1U panel") {
     color("orange") {
-        blank_1U_front_panel(holes = front_panel_hole_count, rack_width = rack_width);
+        blank_1U_front_panel(holes = front_panel_hole_count, rack_width = rack_width, post_width = post_width, u_height = u_height, front_panel_thickness = front_panel_thickness, front_panel_undersizing = front_panel_undersizing, front_panel_edge_radius = front_panel_edge_radius, hole_d = hole_d, hole_offset_z = hole_offset_z, hole_spacing = hole_spacing);
     }
 }
 
 // create the 2U front panel, with holes based on the customiser.
 if (part == "2U panel") {
     color("orange") {
-        blank_2U_front_panel(holes = front_panel_hole_count, rack_width = rack_width);
+        blank_2U_front_panel(holes = front_panel_hole_count, rack_width = rack_width, post_width = post_width, u_height = u_height, front_panel_thickness = front_panel_thickness, front_panel_undersizing = front_panel_undersizing, front_panel_edge_radius = front_panel_edge_radius, hole_d = hole_d, hole_offset_z = hole_offset_z, hole_spacing = hole_spacing);
     }
 }
 
 // a blank front panel, with height and holes based on the customiser. Note that this is calling the tray function, but in panel mode.
 if (part == "variable panel") {
     color("orange") {
-        blank_variable_tray(mode = "panel", panel_u_size = front_panel_height, holes = front_panel_hole_count, rack_width = rack_width);
+        blank_variable_tray(mode = "panel", panel_u_size = front_panel_height, front_panel_top_reinforce_mm = front_panel_top_reinforce_mm, front_panel_bottom_reinforce_mm = front_panel_bottom_reinforce_mm, holes = front_panel_hole_count, rack_width = rack_width, post_width = post_width, u_height = u_height, front_panel_thickness = front_panel_thickness, front_panel_undersizing = front_panel_undersizing, front_panel_edge_radius = front_panel_edge_radius, hole_d = hole_d, hole_offset_z = hole_offset_z, hole_spacing = hole_spacing, tray_post_clearance = tray_post_clearance);
     }
 }
 
@@ -614,14 +740,14 @@ if (part == "um106x") {
 //my raspberry pi tray, wip
 if (part == "rpi5") {
     render() {
-        rpi5_tray();
+        rpi5_tray(rack_width = rack_width);
     }
 }
 
 // the side panel with rpi logo
 if (part == "side panel") {
     render() {
-        side_panel(p_c_pattern_hole_dia = 50, p_c_side_panel_logo = true, p_c_side_panel_logo_import_file = "../images-logo/raspberry-pi.svg", p_c_side_panel_logo_depth = 0.01);
+        side_panel(p_cv_panel_u_height = post_u_height, p_c_u_height = u_height, p_cv_panel_depth = rack_depth, p_c_panel_thickness = front_panel_thickness, p_c_lip_thickness = front_panel_thickness, p_cv_post_width = post_width, p_c_hole_offset_z = hole_offset_z, p_c_hole_spacing = hole_spacing, p_c_front_panel_edge_radius = front_panel_edge_radius, p_c_pattern_hole_dia = 50, p_c_side_panel_logo = true, p_c_side_panel_logo_import_file = "../images-logo/raspberry-pi.svg", p_c_side_panel_logo_depth = 0.01);
         //side_panel();
     }
 }

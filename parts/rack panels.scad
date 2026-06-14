@@ -533,7 +533,7 @@ module blank_1U_tray(
     side_count = 3,
     edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0),
     holes = _cfg(cfg_front_panel_hole_count, 2),
-    rack_width = _cfg(cfg_rack_width, 330),
+    rack_width = _cfg(cfg_rack_width, 350),
     post_width = _cfg(cfg_post_width, 15.875),
     u_height = _cfg(cfg_u_height, 44.5),
     front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0),
@@ -542,10 +542,10 @@ module blank_1U_tray(
     hole_offset_z = _cfg(cfg_hole_offset_z, 12.7),
     hole_spacing = _cfg(cfg_hole_spacing, 15.875),
     tray_thickness = _cfg(cfg_tray_thickness, 5.0),
-    tray_post_clearance = _cfg(cfg_tray_post_clearance, 0.5),
-    tray_side_thickness = _cfg(cfg_tray_side_thickness, 2.0),
-    post_slide_width = _cfg(cfg_post_slide_width, 3.0),
-    post_slide_cutout = _cfg(cfg_post_slide_cutout, 3.2),
+    tray_post_clearance = _cfg(cfg_tray_post_clearance, 2.0),
+    tray_side_thickness = _cfg(cfg_tray_side_thickness, 2.5),
+    post_slide_width = _cfg(cfg_post_slide_width, 3.5),
+    post_slide_cutout = _cfg(cfg_post_slide_cutout, 4.0),
     hole_clearance = _cfg(cfg_hole_clearance, 0.3)
 ) {
     blank_1U_front_panel(
@@ -607,7 +607,7 @@ module blank_2U_tray(
     side_count = 3,
     edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0),
     holes = 4,
-    rack_width = _cfg(cfg_rack_width, 330),
+    rack_width = _cfg(cfg_rack_width, 350),
     post_width = _cfg(cfg_post_width, 15.875),
     u_height = _cfg(cfg_u_height, 44.5),
     front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0),
@@ -616,10 +616,10 @@ module blank_2U_tray(
     hole_offset_z = _cfg(cfg_hole_offset_z, 12.7),
     hole_spacing = _cfg(cfg_hole_spacing, 15.875),
     tray_thickness = _cfg(cfg_tray_thickness, 5.0),
-    tray_post_clearance = _cfg(cfg_tray_post_clearance, 0.5),
-    tray_side_thickness = _cfg(cfg_tray_side_thickness, 2.0),
-    post_slide_width = _cfg(cfg_post_slide_width, 3.0),
-    post_slide_cutout = _cfg(cfg_post_slide_cutout, 3.2),
+    tray_post_clearance = _cfg(cfg_tray_post_clearance, 2.0),
+    tray_side_thickness = _cfg(cfg_tray_side_thickness, 2.5),
+    post_slide_width = _cfg(cfg_post_slide_width, 3.5),
+    post_slide_cutout = _cfg(cfg_post_slide_cutout, 4.0),
     hole_clearance = _cfg(cfg_hole_clearance, 0.3)
 ) {
     blank_2U_front_panel(

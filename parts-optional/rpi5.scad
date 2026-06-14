@@ -239,7 +239,7 @@ module blank_variable_tray(
 ) {
 
 **/
-module rpi5_tray(rack_width = _cfg(cfg_rack_width, 330)) {
+module rpi5_tray(rack_width = _cfg(cfg_rack_width, 350)) {
     difference() {
         union() {
             blank_variable_tray(

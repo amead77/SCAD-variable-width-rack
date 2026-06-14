@@ -41,7 +41,7 @@ cfg_post_top_cone_clearance = 0.1;
 cfg_hole_clearance = 0.3; // mm clearance around holes
 cfg_hole_d = 6.0 + cfg_hole_clearance;
 cfg_nut_thickness = 6.0 + cfg_hole_clearance;
-cfg_nut_diameter_across_flats = 10.0 + cfg_hole_clearance;
+cfg_nut_diameter_across_flats = 10.3; // + cfg_hole_clearance;
 
 cfg_rack_depth = 330.0;
 cfg_rack_width = 350;
