@@ -25,8 +25,12 @@ cfg_post_width = 15.875;
 cfg_u_height = 44.5;
 cfg_hole_offset_z = 12.7;
 cfg_hole_spacing = 15.875;
-cfg_post_slide_width = 2.8;
-cfg_post_slide_cutout = 4.6;
+
+cfg_post_slide_width = 3.5;
+// this is the height of the side slides, figure is based on the side slides cutout
+cfg_post_slide_cutout = 4.0;
+// this is how much larger the cutout on the post is compared the the tray slides
+cfg_post_slide_cutout_clearance = 1.5;
 cfg_footer_height = 12.7;
 cfg_header_height = 12.7;
 cfg_post_cone_base_diameter = 10.0;
@@ -51,6 +55,7 @@ cfg_top_join = 1;
 
 /* [Front panel] */
 cfg_front_panel_edge_radius = 2.0;
+//also used by the side panel
 cfg_front_panel_thickness = 3.0;
 cfg_front_panel_undersizing = 0.1;
 cfg_front_panel_hole_count = 2;
@@ -62,10 +67,12 @@ cfg_top_panel = 1;
 
 /* [Trays] */
 cfg_tray_thickness = 5.0;
-cfg_tray_post_clearance = 0.7;
+cfg_tray_post_clearance = 2.0;
 cfg_tray_side_thickness = 2.5;
 cfg_tray_side_height = 1.25;
 cfg_tray_back_panel = 0;
+// adjust the extra length if you increase the post clearance
+cfg_tray_slide_extra_length = 0.6;
 cfg_tray_y = 0.99;
 cfg_tray_slide_out = 150;
 cfg_hole_clearance_tray = 0.0;

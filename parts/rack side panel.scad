@@ -412,7 +412,7 @@ module p_top_edge_radius(
         
         translate([0, panel_depth / 2, 0]) {
             rotate([90, 0, 0]) {
-                cylinder(h = panel_depth + 30, r = edge_radius, center = true);
+                cylinder(h = panel_depth + 36, r = edge_radius, center = true);
             }
         }
     }

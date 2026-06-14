@@ -690,7 +690,8 @@ module rail_1u_holes(
     nut_thickness = _cfg(cfg_nut_thickness, 6.3), // Depth of the rear nut traps.
     nut_diameter_across_flats = _cfg(cfg_nut_diameter_across_flats, 10.3), // Across-flats size of the hex nut trap.
     post_slide_width = _cfg(cfg_post_slide_width, 2.8), // Width of the side slide rail.
-    post_slide_cutout = _cfg(cfg_post_slide_cutout, 4.6), // Size of the slide cutouts in each 1U section.
+    post_slide_cutout = _cfg(cfg_post_slide_cutout, 3.6), // Size of the slide cutouts in each 1U section.
+    post_slide_cutout_clearance = _cfg(cfg_post_slide_cutout_clearance, 1.0), // Clearance applied to the slide cutouts.
     footer_height = _cfg(cfg_footer_height, 12.7), // Height of the optional footer block.
     header_height = _cfg(cfg_header_height, 12.7), // Height of the optional header block.
     post_cone_base_diameter = _cfg(cfg_post_cone_base_diameter, 10.0), // Diameter at the base of the alignment cone/socket.
@@ -708,7 +709,7 @@ module rail_1u_holes(
                         post_width = post_width,
                         u_height = u_height,
                         post_slide_width = post_slide_width,
-                        post_slide_cutout = post_slide_cutout,
+                        post_slide_cutout = post_slide_cutout + post_slide_cutout_clearance,
                         hole_offset_z = hole_offset_z,
                         hole_spacing = hole_spacing,
                         hole_d = hole_d,

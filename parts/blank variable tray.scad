@@ -966,6 +966,7 @@ module blank_variable_tray(
     tray_side_slides        = 1,   //0 or 1 to add side slides that go into the posts. these are designed to fit into the post 
                                     //cutouts defined by post_slide_cutout/width, so adjust those dimensions if you change the slide design.
     post_slide_width        = _cfg(cfg_post_slide_width, 2.8), //*these next 2 are for the slides that go into the posts on the rack.
+    tray_slide_extra_length = _cfg(cfg_tray_slide_extra_length, 1.0), //extra length for the tray slides
     post_slide_cutout       = _cfg(cfg_post_slide_cutout, 3.6), //*ideally you should create a 1U post for testing the fit of these before printing everything.
                                    //*you would be better off adjusting the post dimensions, rather than changing the tray dimensions, 
                                    //and create posts to fit the trays. making the side slides smaller to fit would make them weaker. 
@@ -1104,7 +1105,7 @@ module blank_variable_tray(
                     hole_offset_z     = hole_offset_z,
                     tray_side_thickness = tray_side_thickness,
                     post_width        = post_width,
-                    post_slide_width  = post_slide_width,
+                    post_slide_width  = post_slide_width + tray_slide_extra_length,
                     tray_post_clearance = tray_post_clearance,
                     hole_spacing      = hole_spacing,
                     rack_width        = rack_width
@@ -1124,7 +1125,7 @@ module blank_variable_tray(
                     hole_offset_z     = hole_offset_z,
                     tray_side_thickness = tray_side_thickness,
                     post_width        = post_width,
-                    post_slide_width  = post_slide_width,
+                    post_slide_width  = post_slide_width + tray_slide_extra_length,
                     tray_post_clearance = tray_post_clearance,
                     hole_spacing      = hole_spacing,
                     rack_width        = rack_width
@@ -1174,7 +1175,7 @@ module blank_variable_tray(
                         post_slide_cutout = post_slide_cutout - post_slide_clearance,
                         hole_clearance    = hole_clearance,
                         post_width        = post_width,
-                        post_slide_width  = post_slide_width,
+                        post_slide_width  = post_slide_width + tray_slide_extra_length,
                         tray_post_clearance = tray_post_clearance,
                         rack_width        = rack_width
                     );
@@ -1191,7 +1192,7 @@ module blank_variable_tray(
                         post_slide_cutout = post_slide_cutout - post_slide_clearance,
                         hole_clearance    = hole_clearance,
                         post_width        = post_width,
-                        post_slide_width  = post_slide_width,
+                        post_slide_width  = post_slide_width + tray_slide_extra_length,
                         tray_post_clearance = tray_post_clearance,
                         rack_width        = rack_width
                     );
