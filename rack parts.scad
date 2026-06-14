@@ -344,17 +344,43 @@ As you scroll down you'll see all the parts being created and positioned.
             color("blue") {
                 if (post_doublewide == 0) {
                     translate([0, 0, u_height*post_u_height]) {
-                        base_joiner(doublewide = post_doublewide, bottom = 0, supports = base_support_count, beam_thickness = header_top_beam_thickness);
+                        base_joiner(
+                            //rack_width = 330,
+                            //rack_depth = 200,
+                            doublewide = post_doublewide, 
+                            bottom = 0, 
+                            supports = base_support_count, 
+                            beam_thickness = header_top_beam_thickness
+                        );
                     }
                     translate([rack_width - post_width, 0, u_height*post_u_height]) {
-                        base_joiner(doublewide = post_doublewide, bottom = 0, supports = base_support_count, beam_thickness = header_top_beam_thickness);
+                        base_joiner(
+                            //rack_width = 330,
+                            //rack_depth = 200,
+                            doublewide = post_doublewide, 
+                            bottom = 0, 
+                            supports = base_support_count, 
+                            beam_thickness = header_top_beam_thickness
+                        );
                     }
-                } else {
+                } else { //doublewide
                     translate([-post_width, 0, u_height*post_u_height]) {
-                        base_joiner(doublewide = post_doublewide, bottom = 0, supports = base_support_count, beam_thickness = header_top_beam_thickness);
+                        base_joiner(
+                            //rack_width = 300,
+                            //rack_depth = 330,
+                            doublewide = post_doublewide, 
+                            bottom = 0, 
+                            supports = base_support_count, 
+                            beam_thickness = header_top_beam_thickness
+                        );
                     }
                     translate([rack_width - post_width, 0, u_height*post_u_height]) {
-                        base_joiner(doublewide = post_doublewide, bottom = 0, supports = base_support_count, beam_thickness = header_top_beam_thickness);
+                        base_joiner(
+                            doublewide = post_doublewide, 
+                            bottom = 0, 
+                            supports = base_support_count, 
+                            beam_thickness = header_top_beam_thickness
+                        );
                     }
                 }
             }
