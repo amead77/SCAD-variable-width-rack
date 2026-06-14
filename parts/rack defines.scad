@@ -10,10 +10,13 @@ Usage:
 /*
 // next 2 lines used only by my 'on save' script. can be ignored otherwise.
 // AUTO-V
-version = "v0.1-2026/06/14r15";
+version = "v0.1-2026/06/14r16";
 */
 
 /* [Posts and common spacing] */
+cfg_rack_depth = 330.0;
+cfg_rack_width = 350;
+
 cfg_post_u_height = 6; // how many U high
 cfg_post_doublewide = 1; // 1 = double wide, 0 = single
 cfg_slide_side = 0; // 0=none, 1=left, 2=right, 3=both
@@ -43,8 +46,6 @@ cfg_hole_d = 6.0 + cfg_hole_clearance;
 cfg_nut_thickness = 6.0 + cfg_hole_clearance;
 cfg_nut_diameter_across_flats = 10.3; // + cfg_hole_clearance;
 
-cfg_rack_depth = 330.0;
-cfg_rack_width = 350;
 
 /* [Bases, tops, headers, footers] */
 cfg_base_support_count = 3;

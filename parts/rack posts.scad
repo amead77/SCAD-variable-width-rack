@@ -1,7 +1,7 @@
 /*
 // next 2 lines used only by my 'on save' script. can be ignored otherwise.
 // AUTO-V
-version = "v0.1-2026/06/14r01";
+version = "v0.1-2026/06/14r04";
 */
 
 function _cfg(v, d) = is_undef(v) ? d : v;
@@ -548,7 +548,7 @@ module base_joiner(
 
 */
 module base_joiner(
-    doublewide = 0,                         // 0 = single-width post mount, 1 = double-width post mount.
+    doublewide = _cfg(cfg_post_doublewide, 0),                         // 0 = single-width post mount, 1 = double-width post mount.
     bottom = 1,                             // 1 = bottom/base joiner, 0 = top/header joiner.
     supports = _cfg(cfg_base_support_count, 3), // Number of support positions along the joiner, minimum 2.
     beam_thickness = _cfg(cfg_footer_base_beam_thickness, 5.0), // Thickness of the long beam that ties the support blocks together.
@@ -677,7 +677,7 @@ module rail_1u_holes(
 */
 module rail_1u_holes(
     slide_side,                             // 0 = none, 1 = left, 2 = right, 3 = both side rails.
-    doublewide = 0,                         // 0 = single-width post, 1 = double-width post.
+    doublewide = _cfg(cfg_post_doublewide, 0),                         // 0 = single-width post, 1 = double-width post.
     post_height = _cfg(cfg_post_u_height, 6), // Post height in U units.
     v_post_cones = _cfg(cfg_cones, 1),      // 1 = add top cones and bottom sockets, 0 = no cones.
     include_footer = _cfg(cfg_footer_include, 1), // 1 = include the lower footer block.
