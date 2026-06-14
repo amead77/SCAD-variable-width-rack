@@ -1,7 +1,7 @@
 /*
 // next 2 lines used only by my 'on save' script. can be ignored otherwise.
 // AUTO-V
-version = "v0.1-2026/06/06r01";
+version = "v0.1-2026/06/12r00";
 */
 
 
@@ -378,6 +378,7 @@ module base_joiner_core(
     beam_thickness = 5.0,
     post_width = 15.875,
     rack_width = 330,
+    rack_depth = 330,
     footer_height = 12.7,
     hole_offset_z = 12.7,
     hole_d = 6.3,
@@ -399,7 +400,7 @@ module base_joiner_core(
             nut_thickness = nut_thickness,
             nut_diameter_across_flats = nut_diameter_across_flats
         );
-        translate([0, rack_width - post_width, 0]) {
+        translate([0, rack_depth - post_width, 0]) {
             if (doublewide == 1) {
                 translate([post_width * 2, post_width, 0]) {
                     rotate([0, 0, 180]) {
@@ -456,7 +457,7 @@ module base_joiner_core(
 
         if (supports > 2) {
             for (i = [1:supports - 2]) {
-                translate([0, i * (rack_width - post_width) / (supports - 1), 0]) {
+                translate([0, i * (rack_depth - post_width) / (supports - 1), 0]) {
                     base_joiner_block(
                         doublewide = doublewide,
                         post_width = post_width,
@@ -472,10 +473,10 @@ module base_joiner_core(
 
         translate([0, 0, -((footer_height * 2) + _beam_thickness)]) {
             if (doublewide == 0) {
-                cube([post_width, rack_width, _beam_thickness]);
+                cube([post_width, rack_depth, _beam_thickness]);
             }
             if (doublewide == 1) {
-                cube([post_width * 2, rack_width, _beam_thickness]);
+                cube([post_width * 2, rack_depth, _beam_thickness]);
             }
         }
 
@@ -489,22 +490,22 @@ module base_joiner_core(
                 }
             }
 
-            translate([post_width / 2, rack_width - post_width / 2, -footer_height]) {
+            translate([post_width / 2, rack_depth - post_width / 2, -footer_height]) {
                 cylinder(h = post_cone_height, r1 = (post_cone_base_diameter / 2) - post_top_cone_clearance, r2 = (post_cone_top_diameter / 2) - post_top_cone_clearance, center = false, $fn = 32);
             }
             if (doublewide == 1) {
-                translate([post_width + post_width / 2, rack_width - post_width / 2, -footer_height]) {
+                translate([post_width + post_width / 2, rack_depth - post_width / 2, -footer_height]) {
                     cylinder(h = post_cone_height, r1 = (post_cone_base_diameter / 2) - post_top_cone_clearance, r2 = (post_cone_top_diameter / 2) - post_top_cone_clearance, center = false, $fn = 32);
                 }
             }
 
             if (supports > 2) {
                 for (i = [1:supports - 2]) {
-                    translate([post_width / 2, i * (rack_width - post_width) / (supports - 1) + post_width / 2, -footer_height]) {
+                    translate([post_width / 2, i * (rack_depth - post_width) / (supports - 1) + post_width / 2, -footer_height]) {
                         cylinder(h = post_cone_height, r1 = (post_cone_base_diameter / 2) - post_top_cone_clearance, r2 = (post_cone_top_diameter / 2) - post_top_cone_clearance, center = false, $fn = 32);
                     }
                     if (doublewide == 1) {
-                        translate([post_width + post_width / 2, i * (rack_width - post_width) / (supports - 1) + post_width / 2, -footer_height]) {
+                        translate([post_width + post_width / 2, i * (rack_depth - post_width) / (supports - 1) + post_width / 2, -footer_height]) {
                             cylinder(h = post_cone_height, r1 = (post_cone_base_diameter / 2) - post_top_cone_clearance, r2 = (post_cone_top_diameter / 2) - post_top_cone_clearance, center = false, $fn = 32);
                         }
                     }
@@ -550,7 +551,7 @@ module base_joiner(
     supports = 2,                           // Number of support positions along the joiner, minimum 2.
     beam_thickness = 5.0,                   // Thickness of the long beam that ties the support blocks together.
     post_width = 15.875,                    // Width of one post footprint.
-    rack_width = 330,                       // Front-to-rear span used for the main joiner body layout.
+    rack_width = 350,                       // Front-to-rear span used for the main joiner body layout.
     rack_depth = 330,                       // Front-to-rear span used by the mirrored top joiner cone cut positions.
     footer_height = 12.7,                   // Height of the footer-side mounting blocks.
     header_height = 12.7,                   // Height of the header-side mounting blocks or cone sockets.
@@ -571,7 +572,7 @@ module base_joiner(
             beam_thickness = beam_thickness,
             post_width = post_width,
             rack_width = rack_width,
-            //rack_depth = rack_depth,
+            rack_depth = rack_depth,
             footer_height = footer_height,
             hole_offset_z = hole_offset_z,
             hole_d = hole_d,
@@ -592,7 +593,7 @@ module base_joiner(
                     beam_thickness = beam_thickness,
                     post_width = post_width,
                     rack_width = rack_width,
-                    //rack_depth = rack_depth,
+                    rack_depth = rack_depth,
                     footer_height = footer_height,
                     hole_offset_z = hole_offset_z,
                     hole_d = hole_d,
@@ -687,7 +688,7 @@ module rail_1u_holes(
     nut_thickness = 6.3,                    // Depth of the rear nut traps.
     nut_diameter_across_flats = 10.3,       // Across-flats size of the hex nut trap.
     post_slide_width = 2.8,                 // Width of the side slide rail.
-    post_slide_cutout = 3.6,                // Size of the slide cutouts in each 1U section.
+    post_slide_cutout = 4.6,                // Size of the slide cutouts in each 1U section.
     footer_height = 12.7,                   // Height of the optional footer block.
     header_height = 12.7,                   // Height of the optional header block.
     post_cone_base_diameter = 10.0,         // Diameter at the base of the alignment cone/socket.
