@@ -40,13 +40,15 @@ version = "v0.1-2026/06/12r01";
 
 include <parts/rack posts.scad>;
 include <parts/rack panels.scad>;
-//include <parts/rack defines.scad>; //some of these are overrode below.
+include <parts/rack defines.scad>; // optional master defaults (cfg_*); call params still override.
 //include <parts-optional/rack custom tray 01.scad>;
 include <parts-optional/ugreen um106x.scad>; // switch dimensions
 include <parts-optional/rpi5.scad>;
 include <parts/rack side panel.scad>;
 //use <parts/rack side panel.scad>;
 include <parts-optional/dell optiplex 3080.scad>;
+
+function _cfg(v, d) = is_undef(v) ? d : v;
 
 // Chose the part to make, or assembly to see all
 part = "assembly"; // [assembly, post, base joiner, top joiner, variable tray, halfUpanel, 1U panel, 2U panel, variable panel, dell optiplex 3080, post joins, um106x, rpi5, side panel]
@@ -55,71 +57,71 @@ part = "assembly"; // [assembly, post, base joiner, top joiner, variable tray, h
 /* [Posts and common spacing] */
 
 //how many U high
-post_u_height = 6; 
+post_u_height = _cfg(cfg_post_u_height, 6);
 
 // 1 for double wide, 0 for single wide.
-post_doublewide = 1; // [0, 1]
+post_doublewide = _cfg(cfg_post_doublewide, 1); // [0, 1]
 
 //0 = none, 1 = left, 2 = right, 3 = both.
-slide_side = 0; 
+slide_side = _cfg(cfg_slide_side, 0);
 
 
 //this is for joining rails or header/footer joins. creates a cone on the top of the post, and a matching cone on the bottom of the joiner, to allow them to slot together for easier assembly
-cones = 1; // [0, 1]
+cones = _cfg(cfg_cones, 1); // [0, 1]
 
 // set to 0 to not include the footer, 1 to include it. The footer is a small piece at the bottom of the rack
-footer_include = 1; // [0, 1]
+footer_include = _cfg(cfg_footer_include, 1); // [0, 1]
 
 // if you include the header and or footer, this adds a single extra piece to top and bottom of the posts, which is for the joiner to attach to
-header_include = 1; // [0, 1]
+header_include = _cfg(cfg_header_include, 1); // [0, 1]
 
 // default post and joiner dimensions that used to come transitively from rack defines.
-post_width = 15.875; //0.001
-u_height = 44.5; //0.1
-hole_offset_z = 12.7; //0.1
-hole_spacing = 15.875; //0.001
-post_slide_width = 2.8; //0.1
-post_slide_cutout = 4.6; //0.1
-footer_height = 12.7; //0.1
-header_height = 12.7; //0.1
-post_cone_base_diameter = 10.0; //0.1
-post_cone_top_diameter = 4.0; //0.1
-post_cone_height = 2.0; //0.1
-post_top_cone_clearance = 0.1; //0.1
+post_width = _cfg(cfg_post_width, 15.875); //0.001
+u_height = _cfg(cfg_u_height, 44.5); //0.1
+hole_offset_z = _cfg(cfg_hole_offset_z, 12.7); //0.1
+hole_spacing = _cfg(cfg_hole_spacing, 15.875); //0.001
+post_slide_width = _cfg(cfg_post_slide_width, 2.8); //0.1
+post_slide_cutout = _cfg(cfg_post_slide_cutout, 4.6); //0.1
+footer_height = _cfg(cfg_footer_height, 12.7); //0.1
+header_height = _cfg(cfg_header_height, 12.7); //0.1
+post_cone_base_diameter = _cfg(cfg_post_cone_base_diameter, 10.0); //0.1
+post_cone_top_diameter = _cfg(cfg_post_cone_top_diameter, 4.0); //0.1
+post_cone_height = _cfg(cfg_post_cone_height, 2.0); //0.1
+post_top_cone_clearance = _cfg(cfg_post_top_cone_clearance, 0.1); //0.1
 
 //mm clearance around the 'oles
-hole_clearance = 0.3; //0.01
+hole_clearance = _cfg(cfg_hole_clearance, 0.3); //0.01
 
 //screw holes dia
-hole_d = 6.0 + hole_clearance; 
+hole_d = _cfg(cfg_hole_d, 6.0 + hole_clearance);
 
 //10mm for m6
 //nut_diameter = 10.0 + hole_clearance; 
 
 //5mm for m6 ** I increased this from 5 to 6 because my screws are a bit stumpy. extra 1mm embeds it deeper. (that's what she said)
-nut_thickness = 6.0 + hole_clearance; 
+nut_thickness = _cfg(cfg_nut_thickness, 6.0 + hole_clearance);
 
 
 //rack depth
-rack_depth = 330.0; //0.1
+rack_depth = _cfg(cfg_rack_depth, 330.0); //0.1
 
 //rack width, bear in mind this is outer edge of left post to outer edge of right post, so if you are using double wide posts, or your posts are wider than 15.875mm, you will need to increase this to ensure the trays fit properly. also, if you are using a lot of clearance in the trays, you might need to increase this to ensure the trays fit properly.
-rack_width = 350; //0.1
+rack_width = _cfg(cfg_rack_width, 350); //0.1
 
 /* [bases, tops, headers, footers.] */
 
 //this is how many supports the base and top joins have. you can have more than just the 4 corners.
-base_support_count = 3;
+base_support_count = _cfg(cfg_base_support_count, 3);
 
 // the top beam for connecting 2 posts/rails together, front to rear.
-header_top_beam_thickness = 10.0; // 0.1
+header_top_beam_thickness = _cfg(cfg_header_top_beam_thickness, 10.0); // 0.1
 // the base beam for connecting 2 posts/rails together, front to rear.
-footer_base_beam_thickness = 5.0; // 0.1
+footer_base_beam_thickness = _cfg(cfg_footer_base_beam_thickness, 5.0); // 0.1
 
 
 //a joining piece for front and rear posts/rails. Recommended you use cones on the posts and these.
-base_join = 1; // [0, 1]
-top_join = 1; // [0, 1]
+base_join = _cfg(cfg_base_join, 1); // [0, 1]
+top_join = _cfg(cfg_top_join, 1); // [0, 1]
 
 
 /* [Front panel.] */
@@ -129,24 +131,24 @@ top_join = 1; // [0, 1]
 // is accepted, but 2.5 will not be enterable]
 
 // rounding of the front panel edges. set to 0 for square edges.
-front_panel_edge_radius = 2.0; // 0.01
+front_panel_edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0); // 0.01
 
 // how thick the front panel is, go too thick and your screws might not reach.
-front_panel_thickness = 3.0; // 0.01
+front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0); // 0.01
 
 //this is per side. 2 or 3 or 4 or 6. for certain panels and hole spacing just play with this.
-front_panel_hole_count = 2; 
+front_panel_hole_count = _cfg(cfg_front_panel_hole_count, 2);
 
 // this is how many U high the front panel is. 1 = 1U high, 2 = 2U high etc.
-front_panel_height = 1.5; //0.1
+front_panel_height = _cfg(cfg_front_panel_height, 1.5); //0.1
 
 //adds a reinforcing lip to the top of the front panel, which is where the most stress is when pulling on the tray. this is in mm, and adds to the height of the front panel, so a 1U panel with a 10mm reinforce will be 1U + 10mm high. adjust as needed, but I found that for a 1U panel, 10mm was good for my prints and materials.
-front_panel_top_reinforce_mm = 5; // 0.1
+front_panel_top_reinforce_mm = _cfg(cfg_front_panel_top_reinforce_mm, 5); // 0.1
 
 //a blanking panel and reinforcement. 0.5U high
-base_panel = 1; // [0, 1] 
+base_panel = _cfg(cfg_base_panel, 1); // [0, 1]
 //a blanking panel and reinforcement. 0.5U high
-top_panel = 1; // [0, 1] 
+top_panel = _cfg(cfg_top_panel, 1); // [0, 1]
 
 
 // ** these are the basic setup for the trays, the trays also use the defines from the front panel.
@@ -159,25 +161,25 @@ top_panel = 1; // [0, 1]
 //tray_post_clearance = 0.5; 
 
 // thickness of the side of the tray, the wall.
-tray_side_thickness = 2.5; //0.1
+tray_side_thickness = _cfg(cfg_tray_side_thickness, 2.5); //0.1
 tray_slide_thickness = post_slide_cutout - hole_clearance;
 tray_side_slides = (slide_side == 1 || slide_side == 3) ? 1 : 0; //this is for whether to add the slide on the left side of the tray, same for right side below.
 
 //this is in hole spacing, 1 = 1 hole up, 2 = 2 holes up etc. 0.25 for a low profile tray. Experiment with the sizes.
-tray_side_height = 1.25; //0.01
+tray_side_height = _cfg(cfg_tray_side_height, 1.25); //0.01
 
 // set to 0 for no rear panel, 1 for a rear panel. this creates a drawer
-tray_back_panel = 0; // [0, 1]
+tray_back_panel = _cfg(cfg_tray_back_panel, 0); // [0, 1]
 
 // how far back the tray projects
-tray_y = 0.99; //0.01
+tray_y = _cfg(cfg_tray_y, 0.99); //0.01
 
 //this is just for the assembly demo. has no other function other than to show a tray partially slid out.
-tray_slide_out = 150; 
+tray_slide_out = _cfg(cfg_tray_slide_out, 150);
 
 /* [Side Panel] */
 // set to 1 to add the side panel, 0 for no side panel. the side panel is designed to work with the double wide posts, but can be used with single wide and longer screws if you want.
-add_side_panel = 1; // [0, 1]
+add_side_panel = _cfg(cfg_add_side_panel, 1); // [0, 1]
 
 
 module side_panel_ass() {

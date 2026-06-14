@@ -20,14 +20,16 @@ front panel and can be used with or without the tray body. It is far more custom
 version = "v0.1-2026/06/01r03";
 */
 
+function _cfg(v, d) = is_undef(v) ? d : v;
+
 
 // front_panel_hole_at(x_pos, z_pos, post_width, hole_d)
 // Internal helper — subtracts a single screw hole through the front panel at the given X and Z position.
 module front_panel_hole_at(
     x_pos,
     z_pos,
-    post_width = 15.875,
-    hole_d = 6.3
+    post_width = _cfg(cfg_post_width, 15.875),
+    hole_d = _cfg(cfg_hole_d, 6.3)
 ) {
     translate([x_pos, post_width / 2, z_pos]) {
         rotate([90, 0, 0]) {
@@ -41,12 +43,12 @@ module front_panel_hole_at(
 // Internal helper — subtracts the hole layout for a 2U panel based on 2, 4, or 6 holes per side.
 module front_panel_2U_holes(
     holes = 4,
-    post_width = 15.875,
-    rack_width = 350,
-    u_height = 44.5,
-    hole_offset_z = 12.7,
-    hole_spacing = 15.875,
-    hole_d = 6.3
+    post_width = _cfg(cfg_post_width, 15.875),
+    rack_width = _cfg(cfg_rack_width, 350),
+    u_height = _cfg(cfg_u_height, 44.5),
+    hole_offset_z = _cfg(cfg_hole_offset_z, 12.7),
+    hole_spacing = _cfg(cfg_hole_spacing, 15.875),
+    hole_d = _cfg(cfg_hole_d, 6.3)
 ) {
     if (holes == 2) {
         front_panel_hole_at(post_width / 2, hole_offset_z / 2, post_width, hole_d);
@@ -87,16 +89,16 @@ the extra flexibility of the variable front-panel module.
 Calling with just blank_1U_front_panel(); will produce a default 1U blank panel.
 -----
 module blank_1U_front_panel(
-    holes = 2,                              // Number of mounting holes per side: typically 2, 3, 4, or 6.
-    rack_width = 350,                       // Overall panel width across the rack.
-    post_width = 15.875,                    // Width of one rack post used to place mounting holes.
-    u_height = 44.5,                        // Height of one rack unit in mm.
-    front_panel_thickness = 3.0,            // Thickness of the panel face.
-    front_panel_undersizing = 0.1,          // Clearance trimmed from panel edges for fit.
-    front_panel_edge_radius = 2.0,          // Corner radius for the panel; 0 gives square corners.
-    hole_d = 6.3,                           // Diameter of the mounting holes.
-    hole_offset_z = 12.7,                   // Height from the bottom to the first hole centre.
-    hole_spacing = 15.875                   // Vertical spacing between hole centres.
+    holes = _cfg(cfg_front_panel_hole_count, 2), // Number of mounting holes per side: typically 2, 3, 4, or 6.
+    rack_width = _cfg(cfg_rack_width, 350), // Overall panel width across the rack.
+    post_width = _cfg(cfg_post_width, 15.875), // Width of one rack post used to place mounting holes.
+    u_height = _cfg(cfg_u_height, 44.5),    // Height of one rack unit in mm.
+    front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0), // Thickness of the panel face.
+    front_panel_undersizing = _cfg(cfg_front_panel_undersizing, 0.1), // Clearance trimmed from panel edges for fit.
+    front_panel_edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0), // Corner radius for the panel; 0 gives square corners.
+    hole_d = _cfg(cfg_hole_d, 6.3),         // Diameter of the mounting holes.
+    hole_offset_z = _cfg(cfg_hole_offset_z, 12.7), // Height from the bottom to the first hole centre.
+    hole_spacing = _cfg(cfg_hole_spacing, 15.875) // Vertical spacing between hole centres.
 ) {
 
 */
@@ -163,15 +165,15 @@ Calling with just blank_2U_front_panel(); will produce a default 2U blank panel.
 -----
 module blank_2U_front_panel(
     holes = 4,                              // Number of mounting holes per side: typically 2, 4, or 6 for 2U.
-    rack_width = 350,                       // Overall panel width across the rack.
-    post_width = 15.875,                    // Width of one rack post used to place mounting holes.
-    u_height = 44.5,                        // Height of one rack unit in mm.
-    front_panel_thickness = 3.0,            // Thickness of the panel face.
-    front_panel_undersizing = 0.1,          // Clearance trimmed from panel edges for fit.
-    front_panel_edge_radius = 2.0,          // Corner radius for the panel; 0 gives square corners.
-    hole_d = 6.3,                           // Diameter of the mounting holes.
-    hole_offset_z = 12.7,                   // Height from the bottom to the first hole centre.
-    hole_spacing = 15.875                   // Vertical spacing between hole centres.
+    rack_width = _cfg(cfg_rack_width, 350), // Overall panel width across the rack.
+    post_width = _cfg(cfg_post_width, 15.875), // Width of one rack post used to place mounting holes.
+    u_height = _cfg(cfg_u_height, 44.5),    // Height of one rack unit in mm.
+    front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0), // Thickness of the panel face.
+    front_panel_undersizing = _cfg(cfg_front_panel_undersizing, 0.1), // Clearance trimmed from panel edges for fit.
+    front_panel_edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0), // Corner radius for the panel; 0 gives square corners.
+    hole_d = _cfg(cfg_hole_d, 6.3),         // Diameter of the mounting holes.
+    hole_offset_z = _cfg(cfg_hole_offset_z, 12.7), // Height from the bottom to the first hole centre.
+    hole_spacing = _cfg(cfg_hole_spacing, 15.875) // Vertical spacing between hole centres.
 ) {
 
 */
@@ -226,13 +228,13 @@ sized from the rack hole spacing rather than a standard rack-unit height.
 Calling with just blank_05U_front_panel(); will produce the default joining panel.
 -----
 module blank_05U_front_panel(
-    rack_width = 350,                       // Overall panel width across the rack.
-    post_width = 15.875,                    // Width of one rack post used to place mounting holes.
-    front_panel_thickness = 3.0,            // Thickness of the panel face.
-    front_panel_undersizing = 0.1,          // Clearance trimmed from panel edges for fit.
-    front_panel_edge_radius = 2.0,          // Corner radius for the panel; 0 gives square corners.
-    hole_d = 6.3,                           // Diameter of the mounting holes.
-    hole_offset_z = 12.7                    // Half-U hole offset used to derive the fixed panel height and hole positions.
+    rack_width = _cfg(cfg_rack_width, 350), // Overall panel width across the rack.
+    post_width = _cfg(cfg_post_width, 15.875), // Width of one rack post used to place mounting holes.
+    front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0), // Thickness of the panel face.
+    front_panel_undersizing = _cfg(cfg_front_panel_undersizing, 0.1), // Clearance trimmed from panel edges for fit.
+    front_panel_edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0), // Corner radius for the panel; 0 gives square corners.
+    hole_d = _cfg(cfg_hole_d, 6.3),         // Diameter of the mounting holes.
+    hole_offset_z = _cfg(cfg_hole_offset_z, 12.7) // Half-U hole offset used to derive the fixed panel height and hole positions.
 ) {
 
 */
@@ -291,10 +293,10 @@ join panel.
 -----
 module post_base_join_panel(
     doublewide = 0,                         // 0 = single-width post footprint, 1 = double-width post footprint.
-    thickness = 3.0,                        // Thickness of the join panel.
-    post_width = 15.875,                    // Width of one rack post footprint.
-    hole_offset_z = 12.7,                   // Height from the bottom to the first hole centre.
-    hole_d = 6.3                            // Diameter of the panel mounting holes.
+    thickness = _cfg(cfg_front_panel_thickness, 3.0), // Thickness of the join panel.
+    post_width = _cfg(cfg_post_width, 15.875), // Width of one rack post footprint.
+    hole_offset_z = _cfg(cfg_hole_offset_z, 12.7), // Height from the bottom to the first hole centre.
+    hole_d = _cfg(cfg_hole_d, 6.3)          // Diameter of the panel mounting holes.
 ) {
 
 */
@@ -529,22 +531,22 @@ module side_slide_2U(
 // front_panel_thickness, front_panel_undersizing: front panel geometry.
 module blank_1U_tray(
     side_count = 3,
-    edge_radius = 2.0,
-    holes = 2,
-    rack_width = 330,
-    post_width = 15.875,
-    u_height = 44.5,
-    front_panel_thickness = 3.0,
-    front_panel_undersizing = 0.1,
-    hole_d = 6.3,
-    hole_offset_z = 12.7,
-    hole_spacing = 15.875,
-    tray_thickness = 5.0,
-    tray_post_clearance = 0.5,
-    tray_side_thickness = 2.0,
-    post_slide_width = 3.0,
-    post_slide_cutout = 3.2,
-    hole_clearance = 0.3
+    edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0),
+    holes = _cfg(cfg_front_panel_hole_count, 2),
+    rack_width = _cfg(cfg_rack_width, 330),
+    post_width = _cfg(cfg_post_width, 15.875),
+    u_height = _cfg(cfg_u_height, 44.5),
+    front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0),
+    front_panel_undersizing = _cfg(cfg_front_panel_undersizing, 0.1),
+    hole_d = _cfg(cfg_hole_d, 6.3),
+    hole_offset_z = _cfg(cfg_hole_offset_z, 12.7),
+    hole_spacing = _cfg(cfg_hole_spacing, 15.875),
+    tray_thickness = _cfg(cfg_tray_thickness, 5.0),
+    tray_post_clearance = _cfg(cfg_tray_post_clearance, 0.5),
+    tray_side_thickness = _cfg(cfg_tray_side_thickness, 2.0),
+    post_slide_width = _cfg(cfg_post_slide_width, 3.0),
+    post_slide_cutout = _cfg(cfg_post_slide_cutout, 3.2),
+    hole_clearance = _cfg(cfg_hole_clearance, 0.3)
 ) {
     blank_1U_front_panel(
         holes,
@@ -603,22 +605,22 @@ module blank_1U_tray(
 // Params are the same as blank_1U_tray, with side_count expected as 1-6 and holes 2/4/6.
 module blank_2U_tray(
     side_count = 3,
-    edge_radius = 2.0,
+    edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0),
     holes = 4,
-    rack_width = 330,
-    post_width = 15.875,
-    u_height = 44.5,
-    front_panel_thickness = 3.0,
-    front_panel_undersizing = 0.1,
-    hole_d = 6.3,
-    hole_offset_z = 12.7,
-    hole_spacing = 15.875,
-    tray_thickness = 5.0,
-    tray_post_clearance = 0.5,
-    tray_side_thickness = 2.0,
-    post_slide_width = 3.0,
-    post_slide_cutout = 3.2,
-    hole_clearance = 0.3
+    rack_width = _cfg(cfg_rack_width, 330),
+    post_width = _cfg(cfg_post_width, 15.875),
+    u_height = _cfg(cfg_u_height, 44.5),
+    front_panel_thickness = _cfg(cfg_front_panel_thickness, 3.0),
+    front_panel_undersizing = _cfg(cfg_front_panel_undersizing, 0.1),
+    hole_d = _cfg(cfg_hole_d, 6.3),
+    hole_offset_z = _cfg(cfg_hole_offset_z, 12.7),
+    hole_spacing = _cfg(cfg_hole_spacing, 15.875),
+    tray_thickness = _cfg(cfg_tray_thickness, 5.0),
+    tray_post_clearance = _cfg(cfg_tray_post_clearance, 0.5),
+    tray_side_thickness = _cfg(cfg_tray_side_thickness, 2.0),
+    post_slide_width = _cfg(cfg_post_slide_width, 3.0),
+    post_slide_cutout = _cfg(cfg_post_slide_cutout, 3.2),
+    hole_clearance = _cfg(cfg_hole_clearance, 0.3)
 ) {
     blank_2U_front_panel(
         holes,

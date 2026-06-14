@@ -28,6 +28,8 @@
 version = "v0.2-2026/06/12r03";
 */
 
+function _cfg(v, d) = is_undef(v) ? d : v;
+
 // Inlined from mainlib.scad to keep this file self-contained.
 module chamfered_cube(
     size = [10, 10, 10],
@@ -505,9 +507,9 @@ module variable_tray_front_gusset(
 // e.g. blank_variable_front_panel(u_size=2, holes=4, import_file="../images-logo/raspberry-pi.svg", import_type="svg", import_mode="emboss");
 module blank_variable_front_panel(
     u_size                  = 1,
-    front_panel_top_reinforce_mm     = 1,
-    front_panel_bottom_reinforce_mm  = 1,
-    holes                   = 2,
+    front_panel_top_reinforce_mm     = _cfg(cfg_front_panel_top_reinforce_mm, 1),
+    front_panel_bottom_reinforce_mm  = _cfg(cfg_front_panel_bottom_reinforce_mm, 1),
+    holes                   = _cfg(cfg_front_panel_hole_count, 2),
     import_file             = "",
     import_type             = "none",
     import_width            = 0,
@@ -523,16 +525,16 @@ module blank_variable_front_panel(
     panel_text_offset_x     = 0,
     panel_text_offset_z     = 0,
     panel_text_mode         = "engrave",
-    front_panel_thickness   = 3.0,
-    rack_width              = 350,
-    post_width              = 15.875,
-    hole_d                  = 6.3,
-    u_height                = 44.5,
-    hole_offset_z           = 12.7,
-    hole_spacing            = 15.875,
-    front_panel_undersizing = 0.1,
-    front_panel_edge_radius = 2.0,
-    tray_post_clearance     = 0.5,
+    front_panel_thickness   = _cfg(cfg_front_panel_thickness, 3.0),
+    rack_width              = _cfg(cfg_rack_width, 350),
+    post_width              = _cfg(cfg_post_width, 15.875),
+    hole_d                  = _cfg(cfg_hole_d, 6.3),
+    u_height                = _cfg(cfg_u_height, 44.5),
+    hole_offset_z           = _cfg(cfg_hole_offset_z, 12.7),
+    hole_spacing            = _cfg(cfg_hole_spacing, 15.875),
+    front_panel_undersizing = _cfg(cfg_front_panel_undersizing, 0.1),
+    front_panel_edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0),
+    tray_post_clearance     = _cfg(cfg_tray_post_clearance, 0.5),
     reinforce_x_override    = undef,
     reinforce_w_override    = undef
 ) {
@@ -854,12 +856,12 @@ standard rack dimensions. (default = 350mm wide, 330mm deep, 44.5mm U height,
 -----
 module blank_variable_tray(
     mode                    = "tray", //"tray", "panel", "split_panel_show", "split_panel_tray", "split_panel_panel"
-    panel_u_size            = 1, // front panel height in U
-    front_panel_top_reinforce_mm     = 0, //a reinforcing lip at the top of the panel
-    front_panel_bottom_reinforce_mm  = 0, //same but bottom. these are on the back of the panel
+    panel_u_size            = _cfg(cfg_front_panel_height, 1), // front panel height in U
+    front_panel_top_reinforce_mm     = _cfg(cfg_front_panel_top_reinforce_mm, 0), //a reinforcing lip at the top of the panel
+    front_panel_bottom_reinforce_mm  = _cfg(cfg_front_panel_bottom_reinforce_mm, 0), //same but bottom. these are on the back of the panel
     tray_u_size             = undef, // side/base height in U. if undef, defaults to panel_u_size. if 0.6 is used, you can get 2 slides per side, 0.5 would only make the sides high enough for 1 slide
     tray_depth_scale        = 1, // 0 to 1, fraction of rack_width. 1 = full rack_width depth (330mm), 0.5 = rack_width/2 depth (165mm), etc.
-    holes                   = 2, // mounting holes PER SIDE (2, 3, 4, or 6). I need to revisit this, as '2' would put 4 holes in each side of a 2U panel, but you might only want 2 each side (top/bottom)
+    holes                   = _cfg(cfg_front_panel_hole_count, 2), // mounting holes PER SIDE (2, 3, 4, or 6). I need to revisit this, as '2' would put 4 holes in each side of a 2U panel, but you might only want 2 each side (top/bottom)
     import_file             = "", //used for importing an SVG or STL/3MF onto the front panel face, see variable_front_panel_face_import() parameters below.
     import_type             = "none", //"svg", "stl", or "none"
     import_width            = 0, //if 0, defaults to 50% of the front panel inner width. used for imported SVGs and STLs/3MFs.
@@ -879,17 +881,17 @@ module blank_variable_tray(
     side_support_back       = 40, //how far back the gussets extend (mm)
     side_support_thickness  = 2.0, //normally the same as tray_side_thickness, but can be different if you want thinner gussets
     side_support_single     = false, // if true, only add a single side support rail per-U, at the lowest position.
-    tray_side_thickness     = 2.0, //thickness of the tray side walls in mm.
-    front_panel_thickness   = 3.0, //consider your screw lengths. 3mm is usually fine for m6x16 screws.
+    tray_side_thickness     = _cfg(cfg_tray_side_thickness, 2.0), //thickness of the tray side walls in mm.
+    front_panel_thickness   = _cfg(cfg_front_panel_thickness, 3.0), //consider your screw lengths. 3mm is usually fine for m6x16 screws.
     back_panel              = 0, //0 or 1 to add a rear wall to make a drawer. rear wall height controlled by back_panel_height (in U).
     back_panel_thickness    = 2.0, //the rear wall thickness, if you have back_panel=1.
     back_panel_height       = 1.0, //in U units, converted to mm internally
     back_panel_chamfer      = 0.0, //mm front edge chamfer on the rear wall. primary purpose is for printing overhang angle reduction.
     back_panel_chamfer_ang  = 45.0, //degrees for the rear wall chamfer angle. 45 degrees is a good starting point, but you can adjust as needed. this is only used if back_panel_chamfer > 0.
-    tray_thickness          = 5.0, //thickness of the tray base in mm.
-    rack_width              = 350, //this is the external width of the rack, if single-width, using this and post_width is what determines the panel and tray widths and depths.
-    rack_depth              = 330, //this can be different than the width
-    post_width              = 15.875, //a normal single-width rack. If using double-width and/or sliders, this will be wider, but calculated automatically based on this.
+    tray_thickness          = _cfg(cfg_tray_thickness, 5.0), //thickness of the tray base in mm.
+    rack_width              = _cfg(cfg_rack_width, 350), //this is the external width of the rack, if single-width, using this and post_width is what determines the panel and tray widths and depths.
+    rack_depth              = _cfg(cfg_rack_depth, 330), //this can be different than the width
+    post_width              = _cfg(cfg_post_width, 15.875), //a normal single-width rack. If using double-width and/or sliders, this will be wider, but calculated automatically based on this.
     hole_d                  = 6.4, //holes sized for m6 screws, but slightly oversized for clearance.
     u_height                = 44.5, //standard U height in mm.
     hole_offset_z           = 12.7, //initial hole offset from the bottom panel/rack post in mm.
@@ -955,16 +957,16 @@ module blank_variable_tray(
     rack_depth              = 330, //this can be different than the width
     post_width              = 15.875, //a normal single-width rack. If using double-width and/or sliders, this will be wider, but calculated automatically based on this.
     hole_d                  = 6.4, //holes sized for m6 screws, but slightly oversized for clearance.
-    u_height                = 44.5, //standard U height in mm.
-    hole_offset_z           = 12.7, //initial hole offset from the bottom panel/rack post in mm.
-    hole_spacing            = 15.875, //spacing between holes in mm, standard U spacing.
-    front_panel_undersizing = 0.1, //mm the front panel is undersized by on each edge to ensure it doesn't interfere with other panels
-    front_panel_edge_radius = 2.0, //mm radius for front panel edges. set to 0 for sharp edges.
-    tray_post_clearance     = 0.7, //0.5mm clearance, this makes 1mm total tray clearance. adjust as needed. modifying this might require tweaking the post_slide_cutout and hole_clearance to ensure the holes still clear properly.
+    u_height                = _cfg(cfg_u_height, 44.5), //standard U height in mm.
+    hole_offset_z           = _cfg(cfg_hole_offset_z, 12.7), //initial hole offset from the bottom panel/rack post in mm.
+    hole_spacing            = _cfg(cfg_hole_spacing, 15.875), //spacing between holes in mm, standard U spacing.
+    front_panel_undersizing = _cfg(cfg_front_panel_undersizing, 0.1), //mm the front panel is undersized by on each edge to ensure it doesn't interfere with other panels
+    front_panel_edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0), //mm radius for front panel edges. set to 0 for sharp edges.
+    tray_post_clearance     = _cfg(cfg_tray_post_clearance, 0.7), //0.5mm clearance, this makes 1mm total tray clearance. adjust as needed. modifying this might require tweaking the post_slide_cutout and hole_clearance to ensure the holes still clear properly.
     tray_side_slides        = 1,   //0 or 1 to add side slides that go into the posts. these are designed to fit into the post 
                                     //cutouts defined by post_slide_cutout/width, so adjust those dimensions if you change the slide design.
-    post_slide_width        = 2.8, //*these next 2 are for the slides that go into the posts on the rack.
-    post_slide_cutout       = 3.6, //*ideally you should create a 1U post for testing the fit of these before printing everything.
+    post_slide_width        = _cfg(cfg_post_slide_width, 2.8), //*these next 2 are for the slides that go into the posts on the rack.
+    post_slide_cutout       = _cfg(cfg_post_slide_cutout, 3.6), //*ideally you should create a 1U post for testing the fit of these before printing everything.
                                    //*you would be better off adjusting the post dimensions, rather than changing the tray dimensions, 
                                    //and create posts to fit the trays. making the side slides smaller to fit would make them weaker. 
                                    //So make the post cutouts bigger instead.

@@ -16,11 +16,13 @@ version = "v0.1-2026/06/01r09";
 include <honeycomb.scad>; //* Copyright: Gael Lafond 2017
 //include <rack posts.scad>;
 
+function _cfg(v, d) = is_undef(v) ? d : v;
+
 $fn = 32;
 
 //define the basic panel dimensions.
-cv_panel_u_height = 6; //the height of the panel in U.
-c_u_height                = 44.5;
+cv_panel_u_height = _cfg(cfg_post_u_height, 6); //the height of the panel in U.
+c_u_height                = _cfg(cfg_u_height, 44.5);
 
 c_foot_add = 0; //12.7;
 c_head_add = 0; //12.7;
@@ -28,13 +30,13 @@ c_head_add = 0; //12.7;
 
 c_panel_height = (cv_panel_u_height * c_u_height) + c_foot_add + c_head_add; //the height of the panel in mm, calculated from cv_panel_u_height and c_u_height.
 c_panel_oversizing = 0.2; //mm the panel is oversized to ensure it fits properly. This is added to the depth of the panel only
-cv_panel_depth = 330; //the depth of the panel in mm.
+cv_panel_depth = _cfg(cfg_rack_depth, 330); //the depth of the panel in mm.
 c_panel_depth = cv_panel_depth + c_panel_oversizing; //the depth of the panel in mm, calculated from cv_panel_depth and c_panel_oversizing.
-c_panel_thickness = 3; //the thickness of the panel in mm.
+c_panel_thickness = _cfg(cfg_front_panel_thickness, 3); //the thickness of the panel in mm.
 
 
 //define the lip dimensions, for connecting front and rear post holes.
-c_lip_thickness = 3;
+c_lip_thickness = _cfg(cfg_front_panel_thickness, 3);
 //c_lip_width = 
 
 
@@ -45,11 +47,11 @@ c_hole_clearance = 0.2;
 c_hole_d = 6.0 + c_hole_clearance; 
 
 
-cv_post_width              = 15.875; //a normal single-width rack. If using double-width and/or sliders, this will be wider, but calculated automatically based on this.
+cv_post_width              = _cfg(cfg_post_width, 15.875); //a normal single-width rack. If using double-width and/or sliders, this will be wider, but calculated automatically based on this.
 c_post_width = cv_post_width - 0.2; //the post here is calculated slightly narrower than standard, to ensure the panel lips don't interfere with any panels or trays that are using the inner holes.
-c_hole_offset_z           = 12.7; //initial hole offset from the bottom panel/rack post in mm.
-c_hole_spacing            = 15.875; //spacing between holes in mm, standard U spacing.
-c_front_panel_edge_radius = 2.0; //mm radius for front panel edges. set to 0 for sharp edges.
+c_hole_offset_z           = _cfg(cfg_hole_offset_z, 12.7); //initial hole offset from the bottom panel/rack post in mm.
+c_hole_spacing            = _cfg(cfg_hole_spacing, 15.875); //spacing between holes in mm, standard U spacing.
+c_front_panel_edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0); //mm radius for front panel edges. set to 0 for sharp edges.
 
 
 //pattern for the side panel. not required.
@@ -633,19 +635,19 @@ Calling with just side_panel(); will produce a basic blank panel with
 lips and holes sized for a 6U rack.
 -----
 module side_panel(
-    p_cv_panel_u_height = 6,                 // Panel height in U units.
-    p_c_u_height = 44.5,                     // Height of 1U in mm.
+    p_cv_panel_u_height = _cfg(cfg_post_u_height, 6), // Panel height in U units.
+    p_c_u_height = _cfg(cfg_u_height, 44.5), // Height of 1U in mm.
     p_c_foot_add = 0,                        // Extra height added at the bottom.
     p_c_head_add = 0,                        // Extra height added at the top.
     p_c_panel_oversizing = 0.2,              // Extra depth added to improve fit tolerance.
-    p_cv_panel_depth = 330,                  // Main panel depth in mm.
-    p_c_panel_thickness = 3,                 // Thickness of the side panel body.
-    p_c_lip_thickness = 3,                   // Thickness for the front/rear mounting lips.
+    p_cv_panel_depth = _cfg(cfg_rack_depth, 330), // Main panel depth in mm.
+    p_c_panel_thickness = _cfg(cfg_front_panel_thickness, 3), // Thickness of the side panel body.
+    p_c_lip_thickness = _cfg(cfg_front_panel_thickness, 3), // Thickness for the front/rear mounting lips.
     p_c_hole_clearance = 0.2,                // Extra clearance added to screw hole diameter.
-    p_cv_post_width = 15.875,                // Rack post width used to size lips and hole positions.
-    p_c_hole_offset_z = 12.7,                // Height from the bottom to the first hole centre.
-    p_c_hole_spacing = 15.875,               // Vertical spacing between mounting holes.
-    p_c_front_panel_edge_radius = 2.0,       // Radius on the lip edge corners.
+    p_cv_post_width = _cfg(cfg_post_width, 15.875), // Rack post width used to size lips and hole positions.
+    p_c_hole_offset_z = _cfg(cfg_hole_offset_z, 12.7), // Height from the bottom to the first hole centre.
+    p_c_hole_spacing = _cfg(cfg_hole_spacing, 15.875), // Vertical spacing between mounting holes.
+    p_c_front_panel_edge_radius = _cfg(cfg_front_panel_edge_radius, 2.0), // Radius on the lip edge corners.
 
     p_c_pattern = "honeycomb",              // Pattern type: [none, honeycomb, circles, squares, slots].
     p_c_pattern_margin = 20,                 // Margin from panel edges before the cutout pattern starts.

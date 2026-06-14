@@ -156,7 +156,11 @@ module tray_assembly() {
 
 }
 
-module ug_um106x_tray(showmodel = true, rack_width = 330, front_panel_top_reinforce_mm = 5) {
+module ug_um106x_tray(
+    showmodel = true,
+    rack_width = _cfg(cfg_rack_width, 330),
+    front_panel_top_reinforce_mm = _cfg(cfg_front_panel_top_reinforce_mm, 5)
+) {
     render() {
         difference() { //1
             union() {

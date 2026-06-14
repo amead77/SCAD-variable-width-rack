@@ -239,7 +239,7 @@ module blank_variable_tray(
 ) {
 
 **/
-module rpi5_tray(rack_width = 330) {
+module rpi5_tray(rack_width = _cfg(cfg_rack_width, 330)) {
     difference() {
         union() {
             blank_variable_tray(
@@ -259,22 +259,22 @@ module rpi5_tray(rack_width = 330) {
                 side_support_back=80,
                 side_support_thickness=3.0,
                 tray_side_thickness=3.0,
-                front_panel_thickness=3.0,
+                front_panel_thickness=_cfg(cfg_front_panel_thickness, 3.0),
                 back_panel=0,
                 back_panel_thickness=2.0,
                 back_panel_height=1.0,
-                tray_thickness=5.0,
+                tray_thickness=_cfg(cfg_tray_thickness, 5.0),
                 rack_width=rack_width,
-                post_width=15.875,
+                post_width=_cfg(cfg_post_width, 15.875),
                 hole_d=6.5, 
-                u_height=44.5,
-                hole_offset_z=12.7,
-                hole_spacing=15.875,
-                front_panel_undersizing=0.15,
-                front_panel_edge_radius=2.0,
-                tray_post_clearance=0.5,
-                post_slide_width=3.0,
-                post_slide_cutout=3.2
+                u_height=_cfg(cfg_u_height, 44.5),
+                hole_offset_z=_cfg(cfg_hole_offset_z, 12.7),
+                hole_spacing=_cfg(cfg_hole_spacing, 15.875),
+                front_panel_undersizing=_cfg(cfg_front_panel_undersizing, 0.15),
+                front_panel_edge_radius=_cfg(cfg_front_panel_edge_radius, 2.0),
+                tray_post_clearance=_cfg(cfg_tray_post_clearance, 0.5),
+                post_slide_width=_cfg(cfg_post_slide_width, 3.0),
+                post_slide_cutout=_cfg(cfg_post_slide_cutout, 3.2)
             );
 
             translate([120, 180, 5]) {
