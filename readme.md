@@ -13,11 +13,6 @@ One of the biggest reasons for creating it was also anger. I printed the parts f
 There is a picture of the mini-rack that made me angry at the bottom of this readme.
 
 
-Anyway, if you like the design, you're welcome to buy me a coffee:
-
-<a href="https://buymeacoffee.com/amead77"><img src="images-info/bmc-button.png" alt="Buy Me a Coffee" width="50%" /></a>
-
-
 A quick overview
 
 Below is a screenshot of OpenSCAD with a assembly view. This is just to show an example of some of what is possible. Everything is customisable.
